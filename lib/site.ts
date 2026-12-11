@@ -14,6 +14,12 @@ export function resolveSiteUrl(env: Record<string, string | undefined> = process
 }
 
 export const SITE_URL = resolveSiteUrl();
+
+/**
+ * Excel版(Protein Complex Calculator ProMax)の販売・紹介ページURL。
+ * NEXT_PUBLIC_EXCEL_URL を設定すると /excel ページと記事内の案内に購入ボタンが表示される。未設定ならボタンは出さない。
+ */
+export const EXCEL_URL = process.env.NEXT_PUBLIC_EXCEL_URL?.trim() || "";
 export const SITE_NAME = "Protein Complex Calculator";
 export const SITE_TITLE = "Protein Complex Calculator | タンパク質複合体調製計算機";
 export const SITE_DESCRIPTION =
