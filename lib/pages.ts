@@ -87,6 +87,36 @@ export const PAGES: PageEntry[] = [
     published: "2026-12-11",
     updated: "2026-12-11",
   },
+  {
+    section: "tips",
+    path: "/tips/pcr-restriction-site",
+    title: "PCRプライマーに制限酵素サイトを追加する方法｜目的の配列に認識部位がない場合のクローニング",
+    shortTitle: "PCRプライマーに制限酵素サイトを追加する",
+    description:
+      "目的のDNA断片に制限酵素認識配列がない場合に、PCRプライマーの5′側へ認識配列と付加塩基を加えて制限酵素サイトを導入する方法を解説。プライマーの構成、設計時の注意点、シームレスクローニングとの違いも紹介します。",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+  },
+  {
+    section: "tips",
+    path: "/tips/ligation-high-transformation",
+    title: "Ligation highを使ったクローニングの実践例｜ライゲーション後の形質転換と濃縮工程",
+    shortTitle: "Ligation highでのクローニング実践例",
+    description:
+      "TOYOBO Ligation highを使ったクローニングについて、メーカーの公開情報と研究室での実践例を紹介。ベクター50 ng・モル比1：3の条件と、化学的形質転換後の回復培養液を遠心濃縮せずに塗布した例をまとめます。",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+  },
+  {
+    section: "tips",
+    path: "/tips/bca-pipette-tips",
+    title: "ピペットのチップ交換を減らす小技｜低濃度から高濃度へ順番に分注する",
+    shortTitle: "チップ交換を減らす分注の順番",
+    description:
+      "BCAアッセイなどで複数のタンパク質サンプルを分注するとき、低濃度から高濃度の順に扱うことでチップ交換を減らせる場合があります。考え方と、交換を省略してはいけない場面を解説します。",
+    published: "2026-12-11",
+    updated: "2026-12-11",
+  },
 ];
 
 export const EXCEL_PAGE = {

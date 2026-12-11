@@ -12,8 +12,12 @@ describe("記事・Tipsページの定義", () => {
     expect(byPath["/guide/pre-dilution"]).toBe("タンパク質の微量分取を避ける事前希釈の方法｜1 µL未満のピペッティングと誤差対策");
     expect(byPath["/tips/sds-page-bubble"]).toBe("SDS-PAGEのガラス板の間にできた気泡を取り除く方法｜ピペットチップを活用した実践Tips");
     expect(byPath["/tips/pellet-recovery"]).toBe("遠心後のペレットを見失わない方法｜チューブの向きと上清回収のコツ");
+    expect(byPath["/tips/pcr-restriction-site"]).toBe("PCRプライマーに制限酵素サイトを追加する方法｜目的の配列に認識部位がない場合のクローニング");
+    expect(byPath["/tips/ligation-high-transformation"]).toBe("Ligation highを使ったクローニングの実践例｜ライゲーション後の形質転換と濃縮工程");
+    expect(byPath["/tips/bca-pipette-tips"]).toBe("ピペットのチップ交換を減らす小技｜低濃度から高濃度へ順番に分注する");
     expect(SECTIONS.tips.title).toBe("研究室で役立つ実験Tips｜タンパク質実験・SDS-PAGE・遠心操作の小技");
   });
+  it("タイトルも重複しない", () => expect(new Set(PAGES.map((p) => p.title)).size).toBe(PAGES.length));
   it("パスとdescriptionが重複しない", () => {
     expect(new Set(PAGES.map((p) => p.path)).size).toBe(PAGES.length);
     expect(new Set(PAGES.map((p) => p.description)).size).toBe(PAGES.length);

@@ -129,3 +129,82 @@ export function PelletDiagram() {
     </figure>
   );
 }
+
+/** 制限酵素サイトを追加したPCRプライマーの構成(5′付加塩基 + 認識配列 + アニーリング領域) */
+export function PrimerDiagram() {
+  return (
+    <figure className="figure">
+      <svg viewBox="0 0 440 210" role="img" aria-labelledby="primer-fig-title primer-fig-desc">
+        <title id="primer-fig-title">制限酵素サイトを追加したPCRプライマーの構成の模式図</title>
+        <desc id="primer-fig-desc">
+          プライマーを5′末端から3′末端に向かって3つの領域に分けた図。5′側から順に、付加塩基(およそ6塩基)、制限酵素認識配列、
+          目的DNAへアニーリングする領域が並ぶ。付加塩基は、制限酵素が末端付近を効率よく切断できるようにするために置く。
+        </desc>
+        <text x="4" y="34" className="svg-small">5′</text>
+        <text x="424" y="34" className="svg-small">3′</text>
+        {/* 3領域 */}
+        <rect x="22" y="16" width="96" height="26" rx="4" className="svg-b-soft svg-stroke-b" strokeWidth="1.5" />
+        <rect x="118" y="16" width="116" height="26" rx="4" className="svg-a-soft svg-stroke-a" strokeWidth="1.5" />
+        <rect x="234" y="16" width="186" height="26" rx="4" className="svg-paper svg-stroke" strokeWidth="1.5" />
+        <text x="70" y="34" textAnchor="middle" className="svg-small">NNNNNN</text>
+        <text x="176" y="34" textAnchor="middle" className="svg-small">認識配列</text>
+        <text x="327" y="34" textAnchor="middle" className="svg-small">アニーリング領域</text>
+        {/* 番号とラベル */}
+        <line x1="70" y1="46" x2="70" y2="66" className="svg-line" strokeWidth="1" />
+        <line x1="176" y1="46" x2="176" y2="96" className="svg-line" strokeWidth="1" />
+        <line x1="327" y1="46" x2="327" y2="126" className="svg-line" strokeWidth="1" />
+        <text x="22" y="82" className="svg-text">① 付加塩基(目安6塩基)</text>
+        <text x="22" y="112" className="svg-text">② 制限酵素認識配列</text>
+        <text x="22" y="142" className="svg-text">③ 目的DNAへのアニーリング領域</text>
+        <text x="22" y="176" className="svg-small">①は、制限酵素が末端付近を切断できるようにするために置く。</text>
+        <text x="22" y="194" className="svg-small">必要な塩基数は酵素によって異なる。</text>
+      </svg>
+      <figcaption>模式図。付加塩基の数と配列は、使用する制限酵素のメーカー資料で確認してください。</figcaption>
+    </figure>
+  );
+}
+
+/** 低濃度→高濃度の順に分注すると、持ち込みの相対的な影響が小さくなるという考え方 */
+export function CarryoverDiagram() {
+  return (
+    <figure className="figure">
+      <svg viewBox="0 0 440 250" role="img" aria-labelledby="carry-fig-title carry-fig-desc">
+        <title id="carry-fig-title">分注の順番と持ち込みの影響の模式図</title>
+        <desc id="carry-fig-desc">
+          上段:低濃度から高濃度の順に分注した場合。前のサンプルが微量に残っても、次のより濃いサンプルに対する相対的な影響は小さい。
+          下段:高濃度から低濃度の順に分注した場合。濃いサンプルの持ち込みが、次の薄いサンプルの濃度を大きく変えうる。
+        </desc>
+        <defs>
+          <marker id="carry-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" className="svg-muted" />
+          </marker>
+        </defs>
+        {[0, 1].map((row) => {
+          const y = row === 0 ? 40 : 160;
+          const ok = row === 0;
+          const order = ok ? [0.18, 0.42, 0.7, 1] : [1, 0.7, 0.42, 0.18];
+          return (
+            <g key={row}>
+              <text x="4" y={y - 18} className="svg-text" fontWeight="700">
+                {ok ? "① 低濃度 → 高濃度（影響が小さい）" : "② 高濃度 → 低濃度（原則チップを交換）"}
+              </text>
+              {order.map((o, i) => (
+                <g key={i}>
+                  <rect x={30 + i * 100} y={y} width="36" height="48" rx="4" className="svg-card svg-stroke" strokeWidth="1.3" />
+                  <rect x={31 + i * 100} y={y + 14} width="34" height="33" className={ok ? "svg-a" : "svg-b"} opacity={o} />
+                  {i < 3 && (
+                    <path d={`M${72 + i * 100} ${y + 24} L${122 + i * 100} ${y + 24}`} className="svg-stroke" strokeWidth="1.2"
+                      markerEnd="url(#carry-arrow)" fill="none" strokeDasharray={ok ? "0" : "4 3"} />
+                  )}
+                </g>
+              ))}
+              <text x="30" y={y + 66} className="svg-small">{ok ? "薄い" : "濃い"}</text>
+              <text x="330" y={y + 66} className="svg-small">{ok ? "濃い" : "薄い"}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption>模式図。同じ種類のサンプルを分注する場合の考え方です。試薬や標準液をまたぐ場合はチップを交換します。</figcaption>
+    </figure>
+  );
+}

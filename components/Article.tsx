@@ -37,7 +37,9 @@ export function ArticleLayout({ page, lead, toc, faqs, references, children, bad
   const section = SECTIONS[page.section];
   const crumbs: Crumb[] = [{ name: "ホーム", path: "/" }, { name: section.name, path: section.path }, { name: page.shortTitle, path: page.path }];
   const fullToc = [...toc, { id: "faq", label: "よくある質問" }, { id: "references", label: "参考資料" }];
-  const related = PAGES.filter((p) => p.path !== page.path);
+  // 同じセクションの記事を優先し、多くなりすぎないよう4件までに絞る
+  const others = PAGES.filter((p) => p.path !== page.path);
+  const related = [...others.filter((p) => p.section === page.section), ...others.filter((p) => p.section !== page.section)].slice(0, 4);
   return (
     <main className="article-wrap">
       <Breadcrumbs crumbs={crumbs} />
