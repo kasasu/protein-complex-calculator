@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { PAGES, PAGES_EN, SECTIONS, EXCEL_PAGE } from "./pages";
 import { calculate } from "./calc";
+import { analyzeForm } from "./form";
+import { MSG } from "./messages";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 
@@ -103,5 +105,40 @@ describe("英語版", () => {
     for (const p of [...PAGES, ...PAGES_EN]) expect(urls.some((u) => u.endsWith(p.path))).toBe(true);
     expect(urls.some((u) => u.endsWith("/en"))).toBe(true);
     expect(new Set(urls).size).toBe(urls.length);
+  });
+});
+
+describe("検証メッセージのロケール", () => {
+  const JA = /[ぁ-んァ-ヶ一-龠]/;
+  const raw = {
+    mwA: "50000", concA: "2", mwB: "0.0001", concB: "-1",
+    ratioA: "abc", ratioB: "1", baseAmount: "0", targetVolume: "-5",
+    base: "A" as const, unit: "ug" as const, mwUnitA: "kDa" as const, mwUnitB: "Da" as const,
+  };
+
+  it("英語では警告・エラーに日本語が混ざらない", () => {
+    const a = analyzeForm(raw, MSG.en);
+    const texts = [...Object.values(a.errors), ...Object.values(a.warnings)];
+    expect(texts.length).toBeGreaterThan(0);
+    for (const s of texts) expect(JA.test(s!), s).toBe(false);
+  });
+
+  it("英語では目標液量超過メッセージも英語になる", () => {
+    const r = calculate(
+      { a: { mwDa: 50000, concMgPerMl: 0.01 }, b: { mwDa: 25000, concMgPerMl: 0.01 },
+        ratioA: 1, ratioB: 1, base: "A", baseAmount: 100, baseUnit: "ug", targetVolumeUl: 1 },
+      MSG.en,
+    );
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(JA.test(r.errors.targetVolume!)).toBe(false);
+  });
+
+  it("日本語は従来どおりの文言を返す（既定値でも同じ）", () => {
+    const withMsg = analyzeForm(raw, MSG.ja);
+    const byDefault = analyzeForm(raw);
+    expect(byDefault).toEqual(withMsg);
+    expect(withMsg.errors.ratioA).toBe("数値として読み取れません(例: 50 や 0.5)");
+    expect(withMsg.errors.concB).toBe("0より大きい数値(mg/mL)を入力してください");
+    expect(withMsg.warnings.mwA).toBe("50,000 kDa は非常に大きい値です。Daで測った値をkDaで入力していませんか?");
   });
 });

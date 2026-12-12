@@ -7,6 +7,8 @@
  *   1 µg ÷ 1 mg/mL = 1 µL   (mg/mL = µg/µL)
  */
 
+import { MSG, type Msg } from "./messages";
+
 export type Side = "A" | "B";
 export type AmountUnit = "ug" | "pmol";
 
@@ -61,24 +63,24 @@ export const massToVolumeUl = (massUg: number, concMgPerMl: number) => massUg / 
 
 const isPositive = (v: number) => Number.isFinite(v) && v > 0;
 
-export function validate(i: CalcInput): Errors {
+export function validate(i: CalcInput, m: Msg = MSG.ja): Errors {
   const e: Errors = {};
   const need = (ok: boolean, key: FieldKey, msg: string) => { if (!ok && !e[key]) e[key] = msg; };
-  need(isPositive(proteinMwDa(i.a)), "mwA", "分子量は0より大きい数値で入力してください");
-  need(isPositive(i.a.concMgPerMl), "concA", "濃度は0より大きい数値(mg/mL)で入力してください");
-  need(isPositive(proteinMwDa(i.b)), "mwB", "分子量は0より大きい数値で入力してください");
-  need(isPositive(i.b.concMgPerMl), "concB", "濃度は0より大きい数値(mg/mL)で入力してください");
-  need(isPositive(i.ratioA), "ratioA", "モル比は0より大きい数値で入力してください");
-  need(isPositive(i.ratioB), "ratioB", "モル比は0より大きい数値で入力してください");
-  need(isPositive(i.baseAmount), "baseAmount", `使用量は0より大きい数値(${i.baseUnit === "ug" ? "µg" : "pmol"})で入力してください`);
+  need(isPositive(proteinMwDa(i.a)), "mwA", m.mwPositive);
+  need(isPositive(i.a.concMgPerMl), "concA", m.concPositive);
+  need(isPositive(proteinMwDa(i.b)), "mwB", m.mwPositive);
+  need(isPositive(i.b.concMgPerMl), "concB", m.concPositive);
+  need(isPositive(i.ratioA), "ratioA", m.ratioPositive);
+  need(isPositive(i.ratioB), "ratioB", m.ratioPositive);
+  need(isPositive(i.baseAmount), "baseAmount", m.amountPositive(i.baseUnit === "ug" ? "µg" : "pmol"));
   if (i.targetVolumeUl !== undefined && !(Number.isFinite(i.targetVolumeUl) && i.targetVolumeUl > 0)) {
-    e.targetVolume = "目標液量は0より大きい数値(µL)で入力してください";
+    e.targetVolume = m.targetPositive;
   }
   return e;
 }
 
-export function calculate(i: CalcInput): { ok: true; result: CalcResult } | { ok: false; errors: Errors } {
-  const errors = validate(i);
+export function calculate(i: CalcInput, m: Msg = MSG.ja): { ok: true; result: CalcResult } | { ok: false; errors: Errors } {
+  const errors = validate(i, m);
   if (Object.keys(errors).length) return { ok: false, errors };
 
   const baseP = i.base === "A" ? i.a : i.b;
@@ -102,8 +104,7 @@ export function calculate(i: CalcInput): { ok: true; result: CalcResult } | { ok
   if (i.targetVolumeUl !== undefined) {
     bufferUl = i.targetVolumeUl - proteinVolumeUl;
     if (bufferUl < 0) {
-      return { ok: false, errors: { targetVolume:
-        `タンパク質の添加体積だけで ${proteinVolumeUl.toFixed(2)} µL となり、目標液量を超えます。濃度の高い原液を使うか、使用量を減らしてください` } };
+      return { ok: false, errors: { targetVolume: m.overTarget(proteinVolumeUl.toFixed(2)) } };
     }
     totalVolumeUl = i.targetVolumeUl;
   }

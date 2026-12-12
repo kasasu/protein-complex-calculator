@@ -1,5 +1,6 @@
 import type { AmountUnit, CalcInput, Errors, FieldKey, Side } from "./calc";
 import { MW_WARN_HIGH_DA, MW_WARN_LOW_DA, toDa, type MwUnit } from "./molecularWeight";
+import { MSG, type Msg } from "./messages";
 
 /** 未入力(empty)と不正入力(invalid)を区別して解釈する */
 export type ParsedNumber =
@@ -45,7 +46,7 @@ const UNIT: Record<FieldKey, string> = {
   baseAmount: "", targetVolume: "µL", form: "",
 };
 
-export function analyzeForm(raw: RawForm): FormAnalysis {
+export function analyzeForm(raw: RawForm, m: Msg = MSG.ja): FormAnalysis {
   const errors: Errors = {};
   const missing: FieldKey[] = [];
   const warnings: Errors = {};
@@ -58,9 +59,7 @@ export function analyzeForm(raw: RawForm): FormAnalysis {
     else if (p.status === "empty") { if (required) missing.push(key); }
     else {
       const unit = key === "baseAmount" ? (raw.unit === "ug" ? "µg" : "pmol") : UNIT[key];
-      errors[key] = p.reason === "format"
-        ? "数値として読み取れません(例: 50 や 0.5)"
-        : `0より大きい数値${unit ? `(${unit})` : ""}を入力してください`;
+      errors[key] = p.reason === "format" ? m.notANumber : m.positive(unit);
     }
   };
   // 分子量: 値と単位の組み合わせで検証し、Da に統一して保持する
@@ -69,22 +68,20 @@ export function analyzeForm(raw: RawForm): FormAnalysis {
     const p = parseNumberInput(text);
     if (p.status === "empty") { missing.push(key); return; }
     if (p.status === "invalid") {
-      errors[key] = p.reason === "format"
-        ? "数値として読み取れません(例: 50 や 0.5)"
-        : `0より大きい数値(${unit})を入力してください`;
+      errors[key] = p.reason === "format" ? m.notANumber : m.positive(unit);
       return;
     }
     const da = toDa(p.value, unit);
-    if (!Number.isFinite(da) || da <= 0) { errors[key] = "値が大きすぎます。単位を確認してください"; return; }
+    if (!Number.isFinite(da) || da <= 0) { errors[key] = m.mwTooLarge; return; }
     vals[key] = da; mwDa[side] = da;
     if (da < MW_WARN_LOW_DA) {
       warnings[key] = unit === "Da"
-        ? `${da.toLocaleString("ja-JP")} Da は非常に小さい値です。kDaで測った値をDaで入力していませんか?`
-        : `${da.toLocaleString("ja-JP", { maximumFractionDigits: 3 })} Da は非常に小さい値です。値と単位を確認してください`;
+        ? m.mwLowFromDa(da.toLocaleString(m.numLocale))
+        : m.mwLowOther(da.toLocaleString(m.numLocale, { maximumFractionDigits: 3 }));
     } else if (da > MW_WARN_HIGH_DA) {
       warnings[key] = unit === "kDa"
-        ? `${p.value.toLocaleString("ja-JP")} kDa は非常に大きい値です。Daで測った値をkDaで入力していませんか?`
-        : `${da.toLocaleString("ja-JP")} Da は非常に大きい値です。値と単位を確認してください`;
+        ? m.mwHighFromKDa(p.value.toLocaleString(m.numLocale))
+        : m.mwHighOther(da.toLocaleString(m.numLocale));
     }
   };
   readMw("mwA", raw.mwA, raw.mwUnitA ?? "kDa"); read("concA", raw.concA, true);

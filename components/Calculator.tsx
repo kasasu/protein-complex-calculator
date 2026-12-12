@@ -6,6 +6,7 @@ import { formatAdaptive } from "@/lib/format";
 import type { MwUnit } from "@/lib/molecularWeight";
 import { pipetteWarnings, WARN_BELOW_UL, STRONG_WARN_BELOW_UL } from "@/lib/warnings";
 import { CALC, type Locale } from "@/lib/i18n";
+import { MSG } from "@/lib/messages";
 
 type Fields = Omit<RawForm, "base" | "unit" | "mwUnitA" | "mwUnitB">;
 const EXAMPLE: Fields = { mwA: "50", concA: "2", mwB: "30", concB: "5", ratioA: "1", ratioB: "2", baseAmount: "100", targetVolume: "" };
@@ -50,8 +51,9 @@ export default function Calculator({ locale }: { locale: Locale }) {
   const [mwUnitB, setMwUnitB] = useState<MwUnit>("kDa");
   const set = (k: keyof Fields) => (v: string) => setF((p) => ({ ...p, [k]: v }));
 
-  const analysis = useMemo(() => analyzeForm({ ...f, base, unit, mwUnitA, mwUnitB }), [f, base, unit, mwUnitA, mwUnitB]);
-  const out = useMemo(() => (analysis.input ? calculate(analysis.input) : null), [analysis]);
+  const m = MSG[locale];
+  const analysis = useMemo(() => analyzeForm({ ...f, base, unit, mwUnitA, mwUnitB }, m), [f, base, unit, mwUnitA, mwUnitB, m]);
+  const out = useMemo(() => (analysis.input ? calculate(analysis.input, m) : null), [analysis, m]);
   // 入力形式のエラー + 計算段階のエラー(目標液量が不足など)
   const e = { ...analysis.errors, ...(out && !out.ok ? out.errors : {}) };
   const hasError = Object.keys(e).length > 0;
