@@ -1,18 +1,28 @@
 /**
- * 実験Tips用のオリジナル模式図(SVG)。実物の写真ではなく、操作の考え方を示す概念図。
+ * 実験Tips・解説記事で使うオリジナルの模式図(SVG)。実物の写真ではなく、操作の考え方を示す概念図。
  * 色はCSS変数(globals.css の .svg-* クラス)を使い、ライト/ダークの両方で読めるようにしている。
- * スマートフォンでも文字が読めるよう、横幅の小さい viewBox で描いている。
+ * 文字は日本語版・英語版で差し替える。
  */
+import type { Locale } from "@/lib/i18n";
+
+type Props = { locale?: Locale };
+/** 日本語・英語の文字列を選ぶ小さなヘルパー */
+const pick = (locale: Locale) => (ja: string, en: string) => (locale === "ja" ? ja : en);
 
 /** SDS-PAGE:泳動槽にセットしたゲルカセットの、ゲルのない隙間に残った気泡を、重ねたチップで押し出すイメージ */
-export function SdsBubbleDiagram() {
+export function SdsBubbleDiagram({ locale = "ja" }: Props) {
+  const t = pick(locale);
+  // 英語はラベルが長いぶん右に余白を取る。日本語の寸法は変えない。
+  const W = locale === "ja" ? 420 : 440;
   return (
     <figure className="figure">
-      <svg viewBox="0 0 420 400" role="img" aria-labelledby="sds-fig-title sds-fig-desc" style={{ maxWidth: 460 }}>
-        <title id="sds-fig-title">ガラス板間の気泡を泳動バッファーで押し出す模式図</title>
+      <svg viewBox={`0 0 ${W} 400`} role="img" aria-labelledby="sds-fig-title sds-fig-desc" style={{ maxWidth: W + 40 }}>
+        <title id="sds-fig-title">{t("ガラス板間の気泡を泳動バッファーで押し出す模式図", "Pushing a trapped bubble out with running buffer")}</title>
         <desc id="sds-fig-desc">
-          泳動バッファー中に立てたゲルカセットの断面。2枚のガラス板の間にゲルがあり、その下のゲルのない隙間に気泡が残っている。
-          大きいチップに中サイズのチップを重ね、先端を曲げて隙間の開口部に向け、バッファーを穏やかに吐出して気泡を押し出す。
+          {t(
+            "泳動バッファー中に立てたゲルカセットの断面。2枚のガラス板の間にゲルがあり、その下のゲルのない隙間に気泡が残っている。大きいチップに中サイズのチップを重ね、先端を曲げて隙間の開口部に向け、バッファーを穏やかに吐出して気泡を押し出す。",
+            "Cross-section of a gel cassette standing in running buffer. The gel sits between two glass plates, and a bubble is trapped in the gap below it. A medium tip pushed into a large tip, with its end bent, directs a gentle stream of buffer at the opening to displace the bubble.",
+          )}
         </desc>
         <defs>
           <marker id="sds-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -23,14 +33,16 @@ export function SdsBubbleDiagram() {
           </marker>
         </defs>
         {/* 泳動バッファー */}
-        <rect x="16" y="130" width="388" height="236" rx="6" className="svg-a-soft" />
-        <text x="26" y="152" className="svg-small">泳動バッファー</text>
+        <rect x="16" y="130" width={W - 32} height="236" rx="6" className="svg-a-soft" />
+        <text x="26" y="152" className="svg-small">{t("泳動バッファー", "Running buffer")}</text>
         {/* ガラス板(断面) */}
         <rect x="130" y="36" width="12" height="286" className="svg-paper svg-stroke" strokeWidth="1.5" />
         <rect x="182" y="66" width="12" height="256" className="svg-paper svg-stroke" strokeWidth="1.5" />
         {/* ゲル */}
         <rect x="142" y="76" width="40" height="176" className="svg-a" opacity="0.6" />
-        <text x="162" y="170" textAnchor="middle" className="svg-text" style={{ fill: "#fff" }} writingMode="vertical-rl">ゲル</text>
+        {/* 英語は横書き(縦書きは不自然なため) */}
+        <text x="162" y="170" textAnchor="middle" className="svg-text" style={{ fill: "#fff" }}
+          {...(locale === "ja" ? { writingMode: "vertical-rl" as const } : {})}>{t("ゲル", "Gel")}</text>
         {/* ゲルのない隙間に残った気泡 */}
         <ellipse cx="162" cy="287" rx="15" ry="24" className="svg-card svg-stroke" strokeWidth="1.5" />
         <ellipse cx="157" cy="277" rx="3.5" ry="6" className="svg-line" fill="none" strokeWidth="1.5" />
@@ -38,39 +50,50 @@ export function SdsBubbleDiagram() {
         <path d="M152 328 Q 140 350 118 348" fill="none" className="svg-stroke" strokeWidth="1.2" strokeDasharray="4 3" />
         <circle cx="111" cy="347" r="7" className="svg-card svg-stroke" strokeWidth="1.2" strokeDasharray="3 2" />
         <path d="M104 340 Q 92 326 96 306" fill="none" className="svg-stroke" strokeWidth="1.2" strokeDasharray="4 3" markerEnd="url(#sds-arrow-ink)" />
-        {/* 重ねたチップ:大きいチップ + 中サイズのチップ(先端を曲げる) */}
+        {/* 重ねたチップ */}
         <path d="M296 18 L330 18 L320 150 L306 150 Z" className="svg-card svg-stroke" strokeWidth="1.5" />
         <path d="M308 140 L318 140 L316 262 Q 314 318 236 346 L 232 338 Q 306 312 309 262 Z" className="svg-b-soft svg-stroke-b" strokeWidth="1.5" />
-        {/* 吐出の流れ:隙間の開口部へ */}
+        {/* 吐出の流れ */}
         <path d="M226 346 Q 196 354 170 330" fill="none" className="svg-stroke-b" strokeWidth="2.2" markerEnd="url(#sds-arrow)" />
         {/* ラベル */}
         <line x1="74" y1="48" x2="130" y2="48" className="svg-line" strokeWidth="1" />
-        <text x="18" y="53" className="svg-text">ガラス板</text>
+        <text x="18" y="53" className="svg-text">{t("ガラス板", "Glass plate")}</text>
         <line x1="70" y1="256" x2="147" y2="282" className="svg-line" strokeWidth="1" />
-        <text x="18" y="212" className="svg-text">ゲルのない</text>
-        <text x="18" y="231" className="svg-text">隙間に</text>
-        <text x="18" y="250" className="svg-text">残った気泡</text>
-        <text x="288" y="60" textAnchor="end" className="svg-text">大きいチップ</text>
-        <text x="330" y="196" className="svg-text">中サイズの</text>
-        <text x="330" y="216" className="svg-text">チップ</text>
-        <text x="330" y="236" className="svg-small">重ねて</text>
-        <text x="330" y="252" className="svg-small">先端を曲げる</text>
-        <text x="176" y="388" className="svg-small">隙間に向けて穏やかに吐出</text>
+        <text x="18" y="212" className="svg-text">{t("ゲルのない", "Bubble in the")}</text>
+        <text x="18" y="231" className="svg-text">{t("隙間に", "gap below")}</text>
+        <text x="18" y="250" className="svg-text">{t("残った気泡", "the gel")}</text>
+        <text x="288" y="60" textAnchor="end" className="svg-text">{t("大きいチップ", "Large tip")}</text>
+        <text x="330" y="196" className="svg-text">{t("中サイズの", "Medium tip,")}</text>
+        <text x="330" y="216" className="svg-text">{t("チップ", "stacked")}</text>
+        <text x="330" y="236" className="svg-small">{t("重ねて", "with the end")}</text>
+        <text x="330" y="252" className="svg-small">{t("先端を曲げる", "bent")}</text>
+        <text x={locale === "ja" ? 176 : 150} y="388" className="svg-small">{t("隙間に向けて穏やかに吐出", "Dispense gently toward the gap")}</text>
       </svg>
-      <figcaption>模式図(断面イメージ)。実際の装置の構造・寸法とは異なります。気泡ができる位置は装置やセットのしかたによって変わります。</figcaption>
+      <figcaption>
+        {t(
+          "模式図(断面イメージ)。実際の装置の構造・寸法とは異なります。気泡ができる位置は装置やセットのしかたによって変わります。",
+          "Schematic cross-section, not to scale. Where a bubble ends up depends on the tank and how the cassette is seated.",
+        )}
+      </figcaption>
     </figure>
   );
 }
 
 /** 遠心:ヒンジを外側に向けて固定角ローターにセットし、ペレットの反対側から上清を吸う */
-export function PelletDiagram() {
+export function PelletDiagram({ locale = "ja" }: Props) {
+  const t = pick(locale);
   return (
     <figure className="figure">
       <div className="figure-pair">
         <svg viewBox="0 0 280 300" role="img" aria-labelledby="rotor-fig-title rotor-fig-desc">
-          <title id="rotor-fig-title">ローターを上から見た模式図</title>
-          <desc id="rotor-fig-desc">固定角ローターを上から見た図。すべてのチューブのヒンジを外側に向けてセットしている。</desc>
-          <text x="10" y="20" className="svg-text" fontWeight="700">① ローターを上から見た図</text>
+          <title id="rotor-fig-title">{t("ローターを上から見た模式図", "Rotor seen from above")}</title>
+          <desc id="rotor-fig-desc">
+            {t(
+              "固定角ローターを上から見た図。すべてのチューブのヒンジを外側に向けてセットしている。",
+              "A fixed-angle rotor from above, with every tube loaded so its hinge faces outward.",
+            )}
+          </desc>
+          <text x="10" y="20" className="svg-text" fontWeight="700">{t("① ローターを上から見た図", "1. Rotor from above")}</text>
           <circle cx="140" cy="150" r="104" className="svg-paper svg-stroke" strokeWidth="1.5" />
           <circle cx="140" cy="150" r="7" className="svg-ink" />
           {Array.from({ length: 8 }).map((_, i) => {
@@ -87,92 +110,107 @@ export function PelletDiagram() {
             );
           })}
           <rect x="12" y="276" width="11" height="11" rx="2" className="svg-b" />
-          <text x="29" y="286" className="svg-small">= ヒンジ(すべて外側に向ける)</text>
+          <text x="29" y="286" className="svg-small">{t("= ヒンジ(すべて外側に向ける)", "= hinge (all facing outward)")}</text>
         </svg>
         <svg viewBox="0 0 280 300" role="img" aria-labelledby="tube-fig-title tube-fig-desc">
-          <title id="tube-fig-title">遠心後のチューブの断面の模式図</title>
+          <title id="tube-fig-title">{t("遠心後のチューブの断面の模式図", "Tube cross-section after the spin")}</title>
           <desc id="tube-fig-desc">
-            遠心後のチューブの断面。多くの固定角ローターでは、ペレットは回転の外側にあたるヒンジ側の底付近にできる。
-            上清は、ペレットと反対側の壁に沿ってチップを入れて吸引する。
+            {t(
+              "遠心後のチューブの断面。多くの固定角ローターでは、ペレットは回転の外側にあたるヒンジ側の底付近にできる。上清は、ペレットと反対側の壁に沿ってチップを入れて吸引する。",
+              "A tube in cross-section after centrifugation. In a fixed-angle rotor the pellet forms low on the outward-facing wall, on the hinge side. The supernatant is drawn off along the opposite wall.",
+            )}
           </desc>
           <defs>
             <marker id="pel-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" className="svg-muted" />
             </marker>
           </defs>
-          <text x="10" y="20" className="svg-text" fontWeight="700">② チューブの断面</text>
-          {/* 開いたふた(ヒンジ側=右) */}
+          <text x="10" y="20" className="svg-text" fontWeight="700">{t("② チューブの断面", "2. Tube in cross-section")}</text>
           <rect x="178" y="30" width="12" height="38" rx="3" className="svg-card svg-stroke" strokeWidth="1.5" />
           <rect x="168" y="63" width="14" height="14" rx="2" className="svg-b" />
-          <text x="198" y="76" className="svg-small">ヒンジ</text>
-          {/* チューブ本体 */}
+          <text x="198" y="76" className="svg-small">{t("ヒンジ", "Hinge")}</text>
           <path d="M90 70 L170 70 L170 190 L142 272 Q 130 284 118 272 L90 190 Z" className="svg-card svg-stroke" strokeWidth="1.5" />
-          {/* 上清 */}
           <path d="M91 112 L169 112 L169 190 L142 270 Q 130 281 118 270 L91 190 Z" className="svg-a-soft" />
-          <text x="112" y="140" className="svg-small">上清</text>
-          {/* ペレット(外側=ヒンジ側の底付近) */}
+          <text x={locale === "ja" ? 112 : 95} y={locale === "ja" ? 140 : 206} className="svg-small">{t("上清", "Supernatant")}</text>
           <path d="M161 212 Q 165 228 151 250 Q 143 243 146 229 Q 151 217 161 212 Z" className="svg-b" />
           <line x1="163" y1="232" x2="186" y2="232" className="svg-line" strokeWidth="1" />
-          <text x="190" y="236" className="svg-text">ペレット</text>
-          <text x="190" y="254" className="svg-small">(ヒンジ側)</text>
-          {/* 吸引するチップ(反対側の壁沿い) */}
+          <text x="190" y="236" className="svg-text">{t("ペレット", "Pellet")}</text>
+          <text x="190" y="254" className="svg-small">{t("(ヒンジ側)", "(hinge side)")}</text>
           <path d="M88 26 L100 26 L106 186 L102 188 Z" className="svg-card svg-stroke" strokeWidth="1.3" />
           <line x1="84" y1="168" x2="99" y2="174" className="svg-line" strokeWidth="1" />
-          <text x="4" y="160" className="svg-small">反対側の壁に</text>
-          <text x="4" y="176" className="svg-small">沿って吸引</text>
-          {/* 遠心力の向き */}
+          <text x="4" y="160" className="svg-small">{t("反対側の壁に", "Draw off along")}</text>
+          <text x="4" y="176" className="svg-small">{t("沿って吸引", "the far wall")}</text>
           <path d="M10 292 L100 292" className="svg-stroke" strokeWidth="1.2" markerEnd="url(#pel-arrow)" fill="none" />
-          <text x="106" y="296" className="svg-small">遠心力の向き(回転の外側)</text>
+          <text x="106" y="296" className="svg-small">{t("遠心力の向き(回転の外側)", "Direction of the g-force")}</text>
         </svg>
       </div>
-      <figcaption>模式図。ペレットのでき方はローターの種類・角度、チューブ、遠心条件によって異なります。</figcaption>
+      <figcaption>
+        {t(
+          "模式図。ペレットのでき方はローターの種類・角度、チューブ、遠心条件によって異なります。",
+          "Schematic. Where the pellet forms depends on the rotor type and angle, the tube and the run conditions.",
+        )}
+      </figcaption>
     </figure>
   );
 }
 
 /** 制限酵素サイトを追加したPCRプライマーの構成(5′付加塩基 + 認識配列 + アニーリング領域) */
-export function PrimerDiagram() {
+export function PrimerDiagram({ locale = "ja" }: Props) {
+  const t = pick(locale);
   return (
     <figure className="figure">
       <svg viewBox="0 0 440 210" role="img" aria-labelledby="primer-fig-title primer-fig-desc">
-        <title id="primer-fig-title">制限酵素サイトを追加したPCRプライマーの構成の模式図</title>
+        <title id="primer-fig-title">{t("制限酵素サイトを追加したPCRプライマーの構成の模式図", "Anatomy of a primer carrying a restriction site")}</title>
         <desc id="primer-fig-desc">
-          プライマーを5′末端から3′末端に向かって3つの領域に分けた図。5′側から順に、付加塩基(およそ6塩基)、制限酵素認識配列、
-          目的DNAへアニーリングする領域が並ぶ。付加塩基は、制限酵素が末端付近を効率よく切断できるようにするために置く。
+          {t(
+            "プライマーを5′末端から3′末端に向かって3つの領域に分けた図。5′側から順に、付加塩基(およそ6塩基)、制限酵素認識配列、目的DNAへアニーリングする領域が並ぶ。付加塩基は、制限酵素が末端付近を効率よく切断できるようにするために置く。",
+            "A primer divided into three regions from 5' to 3': extra bases (about six), the restriction site, and the region that anneals to the template. The extra bases give the enzyme something to bind so it can cut near the end.",
+          )}
         </desc>
         <text x="4" y="34" className="svg-small">5′</text>
         <text x="424" y="34" className="svg-small">3′</text>
-        {/* 3領域 */}
         <rect x="22" y="16" width="96" height="26" rx="4" className="svg-b-soft svg-stroke-b" strokeWidth="1.5" />
         <rect x="118" y="16" width="116" height="26" rx="4" className="svg-a-soft svg-stroke-a" strokeWidth="1.5" />
         <rect x="234" y="16" width="186" height="26" rx="4" className="svg-paper svg-stroke" strokeWidth="1.5" />
         <text x="70" y="34" textAnchor="middle" className="svg-small">NNNNNN</text>
-        <text x="176" y="34" textAnchor="middle" className="svg-small">認識配列</text>
-        <text x="327" y="34" textAnchor="middle" className="svg-small">アニーリング領域</text>
-        {/* 番号とラベル */}
+        <text x="176" y="34" textAnchor="middle" className="svg-small">{t("認識配列", "Restriction site")}</text>
+        <text x="327" y="34" textAnchor="middle" className="svg-small">{t("アニーリング領域", "Annealing region")}</text>
         <line x1="70" y1="46" x2="70" y2="66" className="svg-line" strokeWidth="1" />
         <line x1="176" y1="46" x2="176" y2="96" className="svg-line" strokeWidth="1" />
         <line x1="327" y1="46" x2="327" y2="126" className="svg-line" strokeWidth="1" />
-        <text x="22" y="82" className="svg-text">① 付加塩基(目安6塩基)</text>
-        <text x="22" y="112" className="svg-text">② 制限酵素認識配列</text>
-        <text x="22" y="142" className="svg-text">③ 目的DNAへのアニーリング領域</text>
-        <text x="22" y="176" className="svg-small">①は、制限酵素が末端付近を切断できるようにするために置く。</text>
-        <text x="22" y="194" className="svg-small">必要な塩基数は酵素によって異なる。</text>
+        <text x="22" y="82" className="svg-text">{t("① 付加塩基(目安6塩基)", "1. Extra bases (about 6)")}</text>
+        <text x="22" y="112" className="svg-text">{t("② 制限酵素認識配列", "2. Restriction recognition site")}</text>
+        <text x="22" y="142" className="svg-text">{t("③ 目的DNAへのアニーリング領域", "3. Region that anneals to the template")}</text>
+        <text x="22" y="176" className="svg-small">{t("①は、制限酵素が末端付近を切断できるようにするために置く。", "Region 1 gives the enzyme a grip so it can cut near the end.")}</text>
+        <text x="22" y="194" className="svg-small">{t("必要な塩基数は酵素によって異なる。", "How many bases you need depends on the enzyme.")}</text>
       </svg>
-      <figcaption>模式図。付加塩基の数と配列は、使用する制限酵素のメーカー資料で確認してください。</figcaption>
+      <figcaption>
+        {t(
+          "模式図。付加塩基の数と配列は、使用する制限酵素のメーカー資料で確認してください。",
+          "Schematic. Check the number and sequence of the extra bases against the documentation for your enzyme.",
+        )}
+      </figcaption>
     </figure>
   );
 }
 
 /** 低濃度→高濃度の順に分注すると、持ち込みの相対的な影響が小さくなるという考え方 */
-export function CarryoverDiagram() {
+export function CarryoverDiagram({ locale = "ja" }: Props) {
+  const t = pick(locale);
+  // 英語はラベルが長いぶん横に余白を取る。日本語の寸法は変えない。
+  const ja = locale === "ja";
+  const W = ja ? 440 : 460;
+  const X0 = ja ? 30 : 34;
+  const PITCH = ja ? 100 : 104;
   return (
     <figure className="figure">
-      <svg viewBox="0 0 440 250" role="img" aria-labelledby="carry-fig-title carry-fig-desc">
-        <title id="carry-fig-title">分注の順番と持ち込みの影響の模式図</title>
+      <svg viewBox={`0 0 ${W} 250`} role="img" aria-labelledby="carry-fig-title carry-fig-desc">
+        <title id="carry-fig-title">{t("分注の順番と持ち込みの影響の模式図", "Dispensing order and carryover")}</title>
         <desc id="carry-fig-desc">
-          上段:低濃度から高濃度の順に分注した場合。前のサンプルが微量に残っても、次のより濃いサンプルに対する相対的な影響は小さい。
-          下段:高濃度から低濃度の順に分注した場合。濃いサンプルの持ち込みが、次の薄いサンプルの濃度を大きく変えうる。
+          {t(
+            "上段:低濃度から高濃度の順に分注した場合。前のサンプルが微量に残っても、次のより濃いサンプルに対する相対的な影響は小さい。下段:高濃度から低濃度の順に分注した場合。濃いサンプルの持ち込みが、次の薄いサンプルの濃度を大きく変えうる。",
+            "Top: going from dilute to concentrated, anything carried over on the tip is small relative to the next, more concentrated sample. Bottom: going the other way, carryover from a concentrated sample can shift a dilute one appreciably.",
+          )}
         </desc>
         <defs>
           <marker id="carry-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -186,25 +224,79 @@ export function CarryoverDiagram() {
           return (
             <g key={row}>
               <text x="4" y={y - 18} className="svg-text" fontWeight="700">
-                {ok ? "① 低濃度 → 高濃度（影響が小さい）" : "② 高濃度 → 低濃度（原則チップを交換）"}
+                {ok
+                  ? t("① 低濃度 → 高濃度（影響が小さい）", "1. Dilute → concentrated (carryover matters less)")
+                  : t("② 高濃度 → 低濃度（原則チップを交換）", "2. Concentrated → dilute (change the tip)")}
               </text>
               {order.map((o, i) => (
                 <g key={i}>
-                  <rect x={30 + i * 100} y={y} width="36" height="48" rx="4" className="svg-card svg-stroke" strokeWidth="1.3" />
-                  <rect x={31 + i * 100} y={y + 14} width="34" height="33" className={ok ? "svg-a" : "svg-b"} opacity={o} />
+                  <rect x={X0 + i * PITCH} y={y} width="36" height="48" rx="4" className="svg-card svg-stroke" strokeWidth="1.3" />
+                  <rect x={X0 + 1 + i * PITCH} y={y + 14} width="34" height="33" className={ok ? "svg-a" : "svg-b"} opacity={o} />
                   {i < 3 && (
-                    <path d={`M${72 + i * 100} ${y + 24} L${122 + i * 100} ${y + 24}`} className="svg-stroke" strokeWidth="1.2"
+                    <path d={`M${X0 + 42 + i * PITCH} ${y + 24} L${X0 + 92 + i * PITCH} ${y + 24}`} className="svg-stroke" strokeWidth="1.2"
                       markerEnd="url(#carry-arrow)" fill="none" strokeDasharray={ok ? "0" : "4 3"} />
                   )}
                 </g>
               ))}
-              <text x="30" y={y + 66} className="svg-small">{ok ? "薄い" : "濃い"}</text>
-              <text x="330" y={y + 66} className="svg-small">{ok ? "濃い" : "薄い"}</text>
+              <text x={X0} y={y + 66} className="svg-small">{ok ? t("薄い", "dilute") : t("濃い", "concentrated")}</text>
+              <text x={X0 + 3 * PITCH} y={y + 66} className="svg-small">{ok ? t("濃い", "concentrated") : t("薄い", "dilute")}</text>
             </g>
           );
         })}
       </svg>
-      <figcaption>模式図。同じ種類のサンプルを分注する場合の考え方です。試薬や標準液をまたぐ場合はチップを交換します。</figcaption>
+      <figcaption>
+        {t(
+          "模式図。同じ種類のサンプルを分注する場合の考え方です。試薬や標準液をまたぐ場合はチップを交換します。",
+          "Schematic. This applies to dispensing samples of the same kind. Change the tip when you move between reagents or standards.",
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** チップを2本重ねた状態の拡大図(ピペット本体 → 大きめのチップ → 中サイズのチップ、先端を曲げる) */
+export function TipAssemblyDiagram({ locale = "ja" }: Props) {
+  const t = pick(locale);
+  return (
+    <figure className="figure">
+      <svg viewBox="0 0 340 360" role="img" aria-labelledby="tipasm-title tipasm-desc" style={{ maxWidth: 340 }}>
+        <title id="tipasm-title">{t("チップを2本重ねた状態の模式図", "Two tips stacked together")}</title>
+        <desc id="tipasm-desc">
+          {t(
+            "ピペット本体の先に大きめのチップを装着し、その先端の開口部に中サイズのチップを差し込んだ状態の側面図。中サイズのチップの先端は横向きに曲げてあり、液体はその向きに吐出される。",
+            "Side view of a large tip on the pipette with a medium tip pushed into the opening at its end. The end of the medium tip is bent sideways, so the liquid leaves in that direction.",
+          )}
+        </desc>
+        <defs>
+          <marker id="tip-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" className="svg-b" />
+          </marker>
+        </defs>
+        <rect x="112" y="8" width="40" height="58" rx="5" className="svg-paper svg-stroke" strokeWidth="1.5" />
+        <line x1="112" y1="56" x2="152" y2="56" className="svg-line" strokeWidth="1.2" />
+        <path d="M106 66 L158 66 L143 186 L121 186 Z" className="svg-a-soft svg-stroke-a" strokeWidth="1.6" />
+        <line x1="121" y1="186" x2="143" y2="186" className="svg-stroke" strokeWidth="1.6" strokeDasharray="3 2" />
+        <path d="M123 178 L141 178 L139 268 Q 138 300 196 312 L 194 303 Q 147 292 148 268 Z" className="svg-b-soft svg-stroke-b" strokeWidth="1.6" />
+        <path d="M204 310 L246 302" className="svg-stroke-b" strokeWidth="2.2" markerEnd="url(#tip-arrow)" fill="none" />
+        <line x1="152" y1="36" x2="196" y2="36" className="svg-line" strokeWidth="1" />
+        <text x="200" y="40" className="svg-text">{t("ピペット本体", "Pipette")}</text>
+        <line x1="150" y1="120" x2="196" y2="120" className="svg-line" strokeWidth="1" />
+        <text x="200" y="116" className="svg-text">{t("① 大きめの", "1. Large")}</text>
+        <text x="200" y="134" className="svg-text">{t("　 チップ", "   tip")}</text>
+        <line x1="132" y1="186" x2="76" y2="196" className="svg-line" strokeWidth="1" />
+        <text x="4" y="192" className="svg-small">{t("ここに差し込む", "Push in here")}</text>
+        <line x1="139" y1="240" x2="196" y2="214" className="svg-line" strokeWidth="1" />
+        <text x="200" y="210" className="svg-text">{t("② 中サイズの", "2. Medium")}</text>
+        <text x="200" y="228" className="svg-text">{t("　 チップ", "   tip")}</text>
+        <text x="200" y="246" className="svg-small">{t("　 先端を曲げる", "   bend the end")}</text>
+        <text x="130" y="344" className="svg-small">{t("液体はこの向きに出る", "Liquid leaves this way")}</text>
+      </svg>
+      <figcaption>
+        {t(
+          "模式図(側面イメージ)。実際のチップの形状や寸法とは異なります。組み合わせ方は、使用するピペットとチップに合わせて調整してください。",
+          "Schematic side view, not to scale. Adapt the combination to the pipette and tips you use.",
+        )}
+      </figcaption>
     </figure>
   );
 }

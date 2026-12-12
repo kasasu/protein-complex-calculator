@@ -1,19 +1,25 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { EXCEL_PAGE, PAGES, SECTIONS, type PageEntry } from "@/lib/pages";
+import { allPages, excelPageFor, sectionsFor, type PageEntry } from "@/lib/pages";
+import { UI, localePath, type Locale } from "@/lib/i18n";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, jsonLdHtml, type Crumb, type Faq } from "@/lib/meta";
 import { EXCEL_URL } from "@/lib/site";
 
 export type TocItem = { id: string; label: string };
 export type Reference = { title: string; publisher: string; url: string; note?: string };
 
-const fmtDate = (iso: string) => { const [y, m, d] = iso.split("-"); return `${y}年${Number(m)}月${Number(d)}日`; };
+const fmtDate = (iso: string, locale: Locale) => {
+  const [y, m, d] = iso.split("-");
+  return locale === "ja"
+    ? `${y}年${Number(m)}月${Number(d)}日`
+    : new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+};
 
 /** パンくずリスト(表示 + BreadcrumbList構造化データ) */
-export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
+export function Breadcrumbs({ crumbs, locale = "ja" }: { crumbs: Crumb[]; locale?: Locale }) {
   return (
     <>
-      <nav aria-label="パンくずリスト" className="breadcrumbs">
+      <nav aria-label={UI[locale].breadcrumb} className="breadcrumbs">
         <ol>
           {crumbs.map((c, i) => (
             <li key={c.path}>
@@ -34,46 +40,53 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
 export function ArticleLayout({ page, lead, toc, faqs, references, children, badge }: {
   page: PageEntry; lead: ReactNode; toc: TocItem[]; faqs: Faq[]; references: Reference[]; children: ReactNode; badge?: ReactNode;
 }) {
-  const section = SECTIONS[page.section];
-  const crumbs: Crumb[] = [{ name: "ホーム", path: "/" }, { name: section.name, path: section.path }, { name: page.shortTitle, path: page.path }];
-  const fullToc = [...toc, { id: "faq", label: "よくある質問" }, { id: "references", label: "参考資料" }];
+  const locale = page.locale;
+  const u = UI[locale];
+  const section = sectionsFor(locale)[page.section];
+  const crumbs: Crumb[] = [{ name: u.home, path: localePath("/", locale) }, { name: section.name, path: section.path }, { name: page.shortTitle, path: page.path }];
+  const fullToc = [...toc, { id: "faq", label: u.faqHeading }, { id: "references", label: u.referencesHeading }];
   // 同じセクションの記事を優先し、多くなりすぎないよう4件までに絞る
-  const others = PAGES.filter((p) => p.path !== page.path);
+  const others = allPages(locale).filter((p) => p.path !== page.path);
   const related = [...others.filter((p) => p.section === page.section), ...others.filter((p) => p.section !== page.section)].slice(0, 4);
   return (
     <main className="article-wrap">
-      <Breadcrumbs crumbs={crumbs} />
+      <Breadcrumbs crumbs={crumbs} locale={locale} />
       <article className="article">
         <header className="article-head">
           <p className="eyebrow"><Link href={section.path}>{section.name}</Link>{badge}</p>
           <h1>{page.title}</h1>
           <p className="article-date">
-            公開 <time dateTime={page.published}>{fmtDate(page.published)}</time>
-            {page.updated !== page.published && <> ・ 更新 <time dateTime={page.updated}>{fmtDate(page.updated)}</time></>}
+            {u.published} <time dateTime={page.published}>{fmtDate(page.published, locale)}</time>
+            {page.updated !== page.published && <> ・ {u.updated} <time dateTime={page.updated}>{fmtDate(page.updated, locale)}</time></>}
           </p>
           <div className="article-lead">{lead}</div>
-          <p className="back-to-tool"><Link href="/">← 無料の計算ツールを開く</Link></p>
+          {page.section === "guide" ? (
+            // 計算の解説記事は、読み始めてすぐ計算ツールに移れるようにする
+            <p className="top-tool"><Link className="top-tool-btn" href={localePath("/", locale)}>{u.openTool}</Link><span>{u.openToolSub}</span></p>
+          ) : (
+            <p className="back-to-tool"><Link href={localePath("/", locale)}>{u.backToTool}</Link></p>
+          )}
         </header>
 
         <nav className="toc" aria-labelledby="toc-title">
-          <p id="toc-title" className="toc-title">目次</p>
+          <p id="toc-title" className="toc-title">{u.toc}</p>
           <ol>{fullToc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
         </nav>
 
         <div className="article-body">{children}</div>
 
         <section aria-labelledby="faq" className="faq">
-          <h2 id="faq">よくある質問</h2>
+          <h2 id="faq">{u.faqHeading}</h2>
           {faqs.map((f) => (
             <div key={f.q} className="faq-item">
-              <h3>Q. {f.q}</h3>
+              <h3>{locale === "ja" ? "Q. " : "Q: "}{f.q}</h3>
               <p>{f.a}</p>
             </div>
           ))}
         </section>
 
         <section aria-labelledby="references" className="references">
-          <h2 id="references">参考資料</h2>
+          <h2 id="references">{u.referencesHeading}</h2>
           <ol>
             {references.map((r) => (
               <li key={r.url}>
@@ -83,11 +96,11 @@ export function ArticleLayout({ page, lead, toc, faqs, references, children, bad
               </li>
             ))}
           </ol>
-          <p className="hint">外部サイトの内容は各サイトの更新により変わることがあります。</p>
+          <p className="hint">{u.referencesNote}</p>
         </section>
 
-        <aside className="related" aria-label="関連ページ">
-          <p className="related-title">あわせて読みたい</p>
+        <aside className="related" aria-label={u.related}>
+          <p className="related-title">{u.related}</p>
           <ul>{related.map((p) => <li key={p.path}><Link href={p.path}>{p.shortTitle}</Link></li>)}</ul>
         </aside>
       </article>
@@ -124,7 +137,7 @@ export function Steps({ steps }: { steps: { title: string; body?: ReactNode; eq?
 /** 表。列が多い場合は表の中だけ横スクロールさせ、ページ全体ははみ出さない */
 export function DataTable({ head, rows, caption }: { head: ReactNode[]; rows: ReactNode[][]; caption?: string }) {
   return (
-    <div className="table-wrap" tabIndex={0} role="region" aria-label={caption ?? "表"}>
+    <div className="table-wrap" tabIndex={0} role="region" aria-label={caption ?? "Table"}>
       <table>
         {caption && <caption>{caption}</caption>}
         <thead><tr>{head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
@@ -145,30 +158,32 @@ export function Callout({ kind = "note", title, children }: { kind?: "note" | "w
 }
 
 /** 情報の種類を示すラベル(研究室での実践例 / メーカー資料等に基づく手順) */
-export const SourceBadge = ({ kind }: { kind: "lab" | "standard" }) => (
-  <span className={`source-badge ${kind}`}>{kind === "lab" ? "研究室での実践例" : "メーカー資料などに基づく一般的な手順"}</span>
+export const SourceBadge = ({ kind, locale = "ja" }: { kind: "lab" | "standard"; locale?: Locale }) => (
+  <span className={`source-badge ${kind}`}>{kind === "lab" ? UI[locale].sourceLab : UI[locale].sourceStandard}</span>
 );
 
 /** 無料計算ツールへの導線 */
-export function ToolCta({ children }: { children?: ReactNode }) {
+export function ToolCta({ children, locale = "ja" }: { children?: ReactNode; locale?: Locale }) {
+  const u = UI[locale];
   return (
     <div className="cta tool">
-      <p className="cta-title">Protein Complex Calculator｜無料計算ツール</p>
-      <p>{children ?? "分子量・濃度・目標モル比を入力するだけで、必要質量と添加体積を計算できます。登録不要、ブラウザだけで動作します。"}</p>
-      <Link className="cta-btn" href="/">無料で計算する</Link>
+      <p className="cta-title">{u.ctaToolTitle}</p>
+      <p>{children ?? u.ctaToolBody}</p>
+      <Link className="cta-btn" href={localePath("/", locale)}>{u.ctaToolBtn}</Link>
     </div>
   );
 }
 
 /** 有料Excel版への導線(控えめに1か所) */
-export function ExcelCta({ children }: { children: ReactNode }) {
+export function ExcelCta({ children, locale = "ja" }: { children: ReactNode; locale?: Locale }) {
+  const u = UI[locale];
   return (
     <div className="cta excel">
-      <p className="cta-title">Excel版 Protein Complex Calculator ProMax</p>
+      <p className="cta-title">{u.ctaExcelTitle}</p>
       <p>{children}</p>
       <p className="cta-links">
-        <Link href={EXCEL_PAGE.path}>Excel版の機能を見る</Link>
-        {EXCEL_URL && <a className="cta-btn sub" href={EXCEL_URL} target="_blank" rel="noopener noreferrer">販売ページへ</a>}
+        <Link href={excelPageFor(locale).path}>{u.ctaExcelLink}</Link>
+        {EXCEL_URL && <a className="cta-btn sub" href={EXCEL_URL} target="_blank" rel="noopener noreferrer">{u.ctaExcelBuy}</a>}
       </p>
     </div>
   );

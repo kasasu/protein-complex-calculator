@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { PAGES, SECTIONS, EXCEL_PAGE } from "./pages";
+import { PAGES, PAGES_EN, SECTIONS, EXCEL_PAGE } from "./pages";
 import { calculate } from "./calc";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
@@ -69,5 +69,39 @@ describe("記事の計算例を既存の計算ロジックで検算", () => {
     expect(1 / (4 / 10)).toBeCloseTo(2.5, 10);
     expect(2.5 / 10).toBeCloseTo(0.25, 10);       // 原液
     expect(2.5 - 2.5 / 10).toBeCloseTo(2.25, 10); // 希釈Buffer
+  });
+});
+
+describe("英語版", () => {
+  it("日本語と英語のページ数が一致する", () => {
+    expect(PAGES_EN.length).toBe(PAGES.length);
+  });
+  it("英語ページのパスはすべて /en で始まる", () => {
+    for (const p of PAGES_EN) expect(p.path.startsWith("/en/")).toBe(true);
+  });
+  it("日英が互いを alt として指し合う(hreflang の相互参照)", () => {
+    for (const ja of PAGES) {
+      const en = PAGES_EN.find((x) => x.path === ja.alt);
+      expect(en, `英語版が見つからない: ${ja.path}`).toBeDefined();
+      expect(en!.alt).toBe(ja.path);
+      expect(en!.section).toBe(ja.section);
+    }
+  });
+  it("英語ページのタイトル・descriptionが重複しない", () => {
+    expect(new Set(PAGES_EN.map((p) => p.title)).size).toBe(PAGES_EN.length);
+    expect(new Set(PAGES_EN.map((p) => p.description)).size).toBe(PAGES_EN.length);
+  });
+  it("英語の本文に日本語が混ざっていない(タイトル・description)", () => {
+    const jp = /[ぁ-んァ-ヶ一-龠]/;
+    for (const p of PAGES_EN) {
+      expect(jp.test(p.title), p.path).toBe(false);
+      expect(jp.test(p.description), p.path).toBe(false);
+    }
+  });
+  it("sitemap に日英の全ページが入る", () => {
+    const urls = sitemap().map((e) => e.url);
+    for (const p of [...PAGES, ...PAGES_EN]) expect(urls.some((u) => u.endsWith(p.path))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/en"))).toBe(true);
+    expect(new Set(urls).size).toBe(urls.length);
   });
 });

@@ -3,10 +3,16 @@
  * ページを追加するときは、ここに1件追加してから app/ 以下にページを作成する。
  */
 
+import type { Locale } from "./i18n";
+
 export type Section = "guide" | "tips";
 
 export interface PageEntry {
   section: Section;
+  /** このページの言語 */
+  locale: Locale;
+  /** もう一方の言語の同じ記事へのパス(hreflang と言語切り替えに使う) */
+  alt: string;
   /** サイト内パス(先頭スラッシュあり、末尾スラッシュなし) */
   path: string;
   /** <title> と記事の h1 に使う正式タイトル */
@@ -36,8 +42,29 @@ export const SECTIONS: Record<Section, { path: string; name: string; title: stri
   },
 };
 
+export const SECTIONS_EN: Record<Section, { path: string; name: string; title: string; description: string }> = {
+  guide: {
+    path: "/en/guide",
+    name: "Guides",
+    title: "Calculation guides | molar ratio, A280 concentration and pre-dilution",
+    description:
+      "How to work out molar ratios for protein complexes, how to get a concentration from an A280 reading, and how to avoid pipetting sub-microlitre volumes. With worked examples.",
+  },
+  tips: {
+    path: "/en/tips",
+    name: "Lab tips",
+    title: "Practical lab tips | SDS-PAGE, centrifugation, pipetting and cloning",
+    description:
+      "Short, practical fixes for problems that come up at the bench. Practice from our own lab is labelled separately from procedures backed by manufacturer documentation.",
+  },
+};
+
+export const sectionsFor = (locale: Locale) => (locale === "ja" ? SECTIONS : SECTIONS_EN);
+
 export const PAGES: PageEntry[] = [
   {
+    locale: "ja",
+    alt: "/en/guide/molar-ratio",
     section: "guide",
     path: "/guide/molar-ratio",
     title: "タンパク質複合体のモル比と必要量の計算方法｜分子量から添加量・体積を求める",
@@ -48,6 +75,8 @@ export const PAGES: PageEntry[] = [
     updated: "2026-12-11",
   },
   {
+    locale: "ja",
+    alt: "/en/guide/a280-concentration",
     section: "guide",
     path: "/guide/a280-concentration",
     title: "A280吸光度からタンパク質濃度を求める方法｜モル吸光係数と分子量を使った計算",
@@ -58,6 +87,8 @@ export const PAGES: PageEntry[] = [
     updated: "2026-12-11",
   },
   {
+    locale: "ja",
+    alt: "/en/guide/pre-dilution",
     section: "guide",
     path: "/guide/pre-dilution",
     title: "タンパク質の微量分取を避ける事前希釈の方法｜1 µL未満のピペッティングと誤差対策",
@@ -68,6 +99,8 @@ export const PAGES: PageEntry[] = [
     updated: "2026-12-11",
   },
   {
+    locale: "ja",
+    alt: "/en/tips/sds-page-bubble",
     section: "tips",
     path: "/tips/sds-page-bubble",
     title: "SDS-PAGEのガラス板の間にできた気泡を取り除く方法｜ピペットチップを活用した実践Tips",
@@ -78,6 +111,8 @@ export const PAGES: PageEntry[] = [
     updated: "2026-12-11",
   },
   {
+    locale: "ja",
+    alt: "/en/tips/pellet-recovery",
     section: "tips",
     path: "/tips/pellet-recovery",
     title: "遠心後のペレットを見失わない方法｜チューブの向きと上清回収のコツ",
@@ -88,6 +123,8 @@ export const PAGES: PageEntry[] = [
     updated: "2026-12-11",
   },
   {
+    locale: "ja",
+    alt: "/en/tips/pcr-restriction-site",
     section: "tips",
     path: "/tips/pcr-restriction-site",
     title: "PCRプライマーに制限酵素サイトを追加する方法｜目的の配列に認識部位がない場合のクローニング",
@@ -98,6 +135,8 @@ export const PAGES: PageEntry[] = [
     updated: "2026-12-11",
   },
   {
+    locale: "ja",
+    alt: "/en/tips/ligation-high-transformation",
     section: "tips",
     path: "/tips/ligation-high-transformation",
     title: "Ligation highを使ったクローニングの実践例｜ライゲーション後の形質転換と濃縮工程",
@@ -108,6 +147,8 @@ export const PAGES: PageEntry[] = [
     updated: "2026-12-11",
   },
   {
+    locale: "ja",
+    alt: "/en/tips/bca-pipette-tips",
     section: "tips",
     path: "/tips/bca-pipette-tips",
     title: "ピペットのチップ交換を減らす小技｜低濃度から高濃度へ順番に分注する",
@@ -119,18 +160,107 @@ export const PAGES: PageEntry[] = [
   },
 ];
 
+export const PAGES_EN: PageEntry[] = [
+  {
+    section: "guide", locale: "en", alt: "/guide/molar-ratio",
+    path: "/en/guide/molar-ratio",
+    title: "How to calculate molar ratios and amounts for a protein complex",
+    shortTitle: "Molar ratios and amounts",
+    description:
+      "Mixing two proteins at a set molar ratio means matching moles, not mass. How to convert between Da and kDa, mass and moles, and volume — with worked examples for two monomers and for a 60-mer particle.",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
+  {
+    section: "guide", locale: "en", alt: "/guide/a280-concentration",
+    path: "/en/guide/a280-concentration",
+    title: "How to get protein concentration from A280",
+    shortTitle: "Protein concentration from A280",
+    description:
+      "Use the Beer-Lambert law to turn an A280 reading, an extinction coefficient, a path length and a dilution factor into molar concentration and mg/mL. With a worked example and the measurement pitfalls to watch for.",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
+  {
+    section: "guide", locale: "en", alt: "/guide/pre-dilution",
+    path: "/en/guide/pre-dilution",
+    title: "Pre-diluting protein stocks to avoid pipetting under 1 µL",
+    shortTitle: "Pre-dilution for small volumes",
+    description:
+      "When the volume you need drops below a microlitre, dilute the stock first. How to work out the dilution, how much to make, and what low-concentration protein does to tubes and tips.",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
+  {
+    section: "tips", locale: "en", alt: "/tips/sds-page-bubble",
+    path: "/en/tips/sds-page-bubble",
+    title: "Removing air bubbles between the glass plates in SDS-PAGE",
+    shortTitle: "Air bubbles between the glass plates",
+    description:
+      "A bubble trapped between the plates below the gel, once the cassette is in the tank. Stacking a medium tip inside a large one and bending the end lets you aim running buffer at it. Practice from our lab.",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
+  {
+    section: "tips", locale: "en", alt: "/tips/pellet-recovery",
+    path: "/en/tips/pellet-recovery",
+    title: "Keeping track of the pellet when you remove the supernatant",
+    shortTitle: "Finding the pellet after a spin",
+    description:
+      "Line the hinges up the same way before you spin and you can predict where the pellet forms, then draw the supernatant off the opposite wall. What changes with rotor type.",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
+  {
+    section: "tips", locale: "en", alt: "/tips/pcr-restriction-site",
+    path: "/en/tips/pcr-restriction-site",
+    title: "Adding a restriction site to a PCR primer",
+    shortTitle: "Adding a restriction site to a primer",
+    description:
+      "When your insert has no usable restriction site, put one on the 5' end of the primer. Primer anatomy, how many extra bases to add, and what to check before ordering.",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
+  {
+    section: "tips", locale: "en", alt: "/tips/ligation-high-transformation",
+    path: "/en/tips/ligation-high-transformation",
+    title: "Cloning with Ligation high: transformation and whether to concentrate",
+    shortTitle: "Ligation high and transformation",
+    description:
+      "What the Ligation high manual specifies, and one set of conditions that worked in our lab: 50 ng vector at 1:3, DH5a, and plating a tenth of the outgrowth without spinning it down.",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
+  {
+    section: "tips", locale: "en", alt: "/tips/bca-pipette-tips",
+    path: "/en/tips/bca-pipette-tips",
+    title: "Pipetting from low to high concentration to change tips less often",
+    shortTitle: "Dispensing order and carryover",
+    description:
+      "Going from dilute to concentrated keeps carryover small relative to the next sample, so you can sometimes reuse a tip. Where that reasoning stops holding.",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
+];
+
 export const EXCEL_PAGE = {
   path: "/excel",
-  title: "Excel版 Protein Complex Calculator ProMax について｜複数条件・粒子基準・A280・事前希釈",
+  title: "Excel版 Protein Complex Prep Calculator について｜最大12条件・粒子基準・A280・事前希釈",
   shortTitle: "Excel版について",
   description:
-    "無料のWeb版は1条件のシンプルな計算ツールです。Excel版Protein Complex Calculator ProMaxでは、複数条件の比較、モノマー・粒子基準の切り替え、A280からの濃度算出、事前希釈の管理をまとめて行えます。",
+    "無料のWeb版は1条件のシンプルな計算ツールです。Excel版Protein Complex Prep Calculatorでは、最大12条件の比較、モノマー・オリゴマー・粒子基準の切り替え、A280からの濃度算出、事前希釈の管理をまとめて行えます。",
 };
 
-export const pagesIn = (section: Section) => PAGES.filter((p) => p.section === section);
+export const EXCEL_PAGE_EN = {
+  path: "/en/excel",
+  title: "About Protein Complex Prep Calculator (Excel)",
+  shortTitle: "Excel version",
+  description:
+    "The free web calculator handles one condition at a time. The Excel version screens up to 12 conditions at once, switches between monomer, oligomer and particle basis, works out concentration from A280, and manages pre-dilutions.",
+};
+
+export const excelPageFor = (locale: Locale) => (locale === "ja" ? EXCEL_PAGE : EXCEL_PAGE_EN);
+
+
+export const allPages = (locale: Locale) => (locale === "ja" ? PAGES : PAGES_EN);
+
+export const pagesIn = (section: Section, locale: Locale = "ja") =>
+  allPages(locale).filter((p) => p.section === section);
 
 export function getPage(path: string): PageEntry {
-  const p = PAGES.find((x) => x.path === path);
+  const p = [...PAGES, ...PAGES_EN].find((x) => x.path === path);
   if (!p) throw new Error(`unknown page: ${path}`);
   return p;
 }

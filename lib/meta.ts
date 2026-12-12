@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "./site";
-import { SECTIONS, type PageEntry, type Section } from "./pages";
+import { sectionsFor, type PageEntry, type Section } from "./pages";
+import { OG_LOCALE, localePath, type Locale } from "./i18n";
 
 // 子ページで openGraph を上書きするとルートのOGP画像が引き継がれないため、既存の画像ルートを明示的に指定する
 const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Protein Complex Calculator" };
@@ -12,15 +13,19 @@ const TWITTER_IMAGE = { url: "/twitter-image", width: 1200, height: 630, alt: "P
  * OGP画像は app/opengraph-image.tsx・app/twitter-image.tsx を継承する。
  */
 export function pageMetadata(opts: { title: string; description: string; path: string; type?: "article" | "website";
-  published?: string; updated?: string }): Metadata {
-  const { title, description, path, type = "website" } = opts;
+  published?: string; updated?: string; locale?: Locale; alt?: string }): Metadata {
+  const { title, description, path, type = "website", locale = "ja" } = opts;
+  // 同じ内容の日英ページを hreflang で結びつける
+  const ja = locale === "ja" ? path : opts.alt;
+  const en = locale === "en" ? path : opts.alt;
+  const languages = ja && en ? { ja, en, "x-default": ja } : undefined;
   return {
     // 指示どおりのタイトルをそのまま使う(ルートの SITE_TITLE は継承しない)
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(languages ? { languages } : {}) },
     openGraph: {
-      type, url: path, siteName: SITE_NAME, title, description, locale: "ja_JP", images: [OG_IMAGE],
+      type, url: path, siteName: SITE_NAME, title, description, locale: OG_LOCALE[locale], images: [OG_IMAGE],
       ...(type === "article" && opts.published ? { publishedTime: opts.published, modifiedTime: opts.updated ?? opts.published } : {}),
     },
     twitter: { card: "summary_large_image", title, description, images: [TWITTER_IMAGE] },
@@ -28,10 +33,14 @@ export function pageMetadata(opts: { title: string; description: string; path: s
 }
 
 export const articleMetadata = (p: PageEntry): Metadata =>
-  pageMetadata({ title: p.title, description: p.description, path: p.path, type: "article", published: p.published, updated: p.updated });
+  pageMetadata({ title: p.title, description: p.description, path: p.path, type: "article",
+    published: p.published, updated: p.updated, locale: p.locale, alt: p.alt });
 
-export const sectionMetadata = (s: Section): Metadata =>
-  pageMetadata({ title: SECTIONS[s].title, description: SECTIONS[s].description, path: SECTIONS[s].path });
+export const sectionMetadata = (s: Section, locale: Locale = "ja"): Metadata => {
+  const sec = sectionsFor(locale)[s];
+  return pageMetadata({ title: sec.title, description: sec.description, path: sec.path, locale,
+    alt: locale === "ja" ? localePath(sec.path, "en") : sec.path.replace("/en", "") });
+};
 
 export const absUrl = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
 
@@ -51,7 +60,7 @@ export function articleJsonLd(p: PageEntry) {
     "@type": "Article",
     headline: p.title,
     description: p.description,
-    inLanguage: "ja",
+    inLanguage: p.locale,
     datePublished: p.published,
     dateModified: p.updated,
     mainEntityOfPage: { "@type": "WebPage", "@id": absUrl(p.path) },
