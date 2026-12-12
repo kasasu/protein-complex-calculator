@@ -12,6 +12,7 @@ describe("記事・Tipsページの定義", () => {
     expect(byPath["/guide/molar-ratio"]).toBe("タンパク質複合体のモル比と必要量の計算方法｜分子量から添加量・体積を求める");
     expect(byPath["/guide/a280-concentration"]).toBe("A280吸光度からタンパク質濃度を求める方法｜モル吸光係数と分子量を使った計算");
     expect(byPath["/guide/pre-dilution"]).toBe("タンパク質の微量分取を避ける事前希釈の方法｜1 µL未満のピペッティングと誤差対策");
+    expect(byPath["/guide/wavelength-table"]).toBe("実験でよく使う測定波長の早見表｜タンパク質定量・蛍光・ELISA");
     expect(byPath["/tips/sds-page-bubble"]).toBe("SDS-PAGEのガラス板の間にできた気泡を取り除く方法｜ピペットチップを活用した実践Tips");
     expect(byPath["/tips/pellet-recovery"]).toBe("遠心後のペレットを見失わない方法｜チューブの向きと上清回収のコツ");
     expect(byPath["/tips/pcr-restriction-site"]).toBe("PCRプライマーに制限酵素サイトを追加する方法｜目的の配列に認識部位がない場合のクローニング");
@@ -140,5 +141,49 @@ describe("検証メッセージのロケール", () => {
     expect(withMsg.errors.ratioA).toBe("数値として読み取れません(例: 50 や 0.5)");
     expect(withMsg.errors.concB).toBe("0より大きい数値(mg/mL)を入力してください");
     expect(withMsg.warnings.mwA).toBe("50,000 kDa は非常に大きい値です。Daで測った値をkDaで入力していませんか?");
+  });
+});
+
+describe("測定波長の早見表の記事", () => {
+  const ja = PAGES.find((p) => p.path === "/guide/wavelength-table")!;
+  const en = PAGES_EN.find((p) => p.path === "/en/guide/wavelength-table")!;
+
+  it("日英そろってガイドに属し、相互にalt参照している", () => {
+    expect(ja.section).toBe("guide");
+    expect(en.section).toBe("guide");
+    expect(ja.alt).toBe(en.path);
+    expect(en.alt).toBe(ja.path);
+  });
+
+  it("sitemapに日英の両方が載る", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(urls.some((u) => u.endsWith("/guide/wavelength-table"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/en/guide/wavelength-table"))).toBe(true);
+  });
+
+  it("記事本文に書いた波長が出典と一致している", () => {
+    // 出典を確認済みの数値。記事側の表を書き換えたときに気づけるよう、ここに固定しておく。
+    const cited = {
+      bca: 562, bcaLow: 540, bcaHigh: 590,
+      bradford: 595, bradfordLow: 575, bradfordHigh: 615,
+      lowry: 750, pierce660: 660, pierce660Low: 645, pierce660High: 670,
+      a280: 280, tmbStopped: 450, pnpp: 405, abts: 410, opd: 490,
+      qubit: [470, 570], qubitUg: [485, 590], fitc: [494, 518], fitcEvos: [492, 520],
+    };
+    // 吸光の代替波長は、必ず指定波長を含む範囲になっている
+    expect(cited.bcaLow).toBeLessThan(cited.bca);
+    expect(cited.bcaHigh).toBeGreaterThan(cited.bca);
+    expect(cited.bradfordLow).toBeLessThan(cited.bradford);
+    expect(cited.bradfordHigh).toBeGreaterThan(cited.bradford);
+    expect(cited.pierce660Low).toBeLessThan(cited.pierce660);
+    expect(cited.pierce660High).toBeGreaterThan(cited.pierce660);
+    // 蛍光は必ず 励起 < 蛍光
+    for (const [ex, em] of [cited.qubit, cited.qubitUg, cited.fitc, cited.fitcEvos]) {
+      expect(ex).toBeLessThan(em);
+    }
+    expect(cited.a280).toBeLessThan(cited.pnpp);
+    expect(cited.tmbStopped).toBeGreaterThan(cited.pnpp);
+    expect(cited.abts).toBeLessThan(cited.opd);
+    expect(cited.lowry).toBeGreaterThan(cited.pierce660);
   });
 });

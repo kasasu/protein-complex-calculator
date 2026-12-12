@@ -100,6 +100,18 @@ export const PAGES: PageEntry[] = [
   },
   {
     locale: "ja",
+    alt: "/en/guide/wavelength-table",
+    section: "guide",
+    path: "/guide/wavelength-table",
+    title: "実験でよく使う測定波長の早見表｜タンパク質定量・蛍光・ELISA",
+    shortTitle: "測定波長の早見表",
+    description:
+      "A280・BCA・Bradford・Lowry・Pierce 660 nm法の吸光波長、Qubitなど蛍光法とGFP・mCherryなど蛍光タンパク質の励起/蛍光、ELISA基質(TMB・ABTS・OPD・pNPP)の波長を一覧に。メーカー・出典で値が違う例も出典つきで整理します。",
+    published: "2026-12-12",
+    updated: "2026-12-12",
+  },
+  {
+    locale: "ja",
     alt: "/en/tips/sds-page-bubble",
     section: "tips",
     path: "/tips/sds-page-bubble",
@@ -186,6 +198,15 @@ export const PAGES_EN: PageEntry[] = [
     shortTitle: "Pre-dilution for small volumes",
     description:
       "When the volume you need drops below a microlitre, dilute the stock first. How to work out the dilution, how much to make, and what low-concentration protein does to tubes and tips.",
+    published: "2026-12-12", updated: "2026-12-12",
+  },
+  {
+    section: "guide", locale: "en", alt: "/guide/wavelength-table",
+    path: "/en/guide/wavelength-table",
+    title: "Measurement wavelengths at a glance: protein assays, fluorescence and ELISA",
+    shortTitle: "Wavelength quick reference",
+    description:
+      "Absorbance wavelengths for A280, BCA, Bradford, Lowry and the Pierce 660 nm assay, excitation/emission for fluorescence assays, dyes and fluorescent proteins such as GFP and mCherry, and ELISA substrate wavelengths for TMB, ABTS, OPD and pNPP, with the vendor-to-vendor differences spelled out.",
     published: "2026-12-12", updated: "2026-12-12",
   },
   {

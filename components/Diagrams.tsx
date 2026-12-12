@@ -300,3 +300,117 @@ export function TipAssemblyDiagram({ locale = "ja" }: Props) {
     </figure>
   );
 }
+
+/**
+ * 測定波長の早見図。250〜800 nm の数直線に、吸光測定の代表的な波長と、
+ * 蛍光の励起→蛍光の移動(ストークスシフト)を重ねて示す概念図。
+ */
+export function WavelengthScaleDiagram({ locale = "ja" }: Props) {
+  const t = pick(locale);
+  const ja = locale === "ja";
+  const W = ja ? 640 : 690;
+  const AXIS = W - 80;
+  const X = (nm: number) => 50 + ((nm - 250) * AXIS) / 550;
+  const BAND_Y = 160;
+  const BAND_H = 22;
+
+  // 吸光: 上段と下段に振り分けてラベルの重なりを避ける
+  const abs: { nm: number; label: string; tier: 1 | 2 }[] = [
+    { nm: 280, label: t("A280", "A280"), tier: 1 },
+    { nm: 408, label: t("pNPP・ABTS", "pNPP / ABTS"), tier: 2 },
+    { nm: 450, label: t("TMB(停止後)", "TMB (stopped)"), tier: 1 },
+    { nm: 492, label: t("OPD", "OPD"), tier: 2 },
+    { nm: 562, label: t("BCA", "BCA"), tier: 1 },
+    { nm: 595, label: t("Bradford", "Bradford"), tier: 2 },
+    { nm: 660, label: t("660 nm法", "Pierce 660"), tier: 1 },
+    { nm: 750, label: t("Lowry系", "Lowry-type"), tier: 2 },
+  ];
+  // 蛍光: 励起→蛍光。3段に分けて矢印とラベルの重なりを避ける
+  const flu: { ex: number; em: number; label: string; row: 1 | 2 | 3 }[] = [
+    { ex: 358, em: 461, label: "DAPI 358→461", row: 1 },
+    { ex: 488, em: 507, label: "EGFP 488→507", row: 1 },
+    { ex: 587, em: 610, label: "mCherry 587→610", row: 1 },
+    { ex: 470, em: 570, label: t("Qubit/Quant-iT 470→570", "Qubit / Quant-iT 470→570"), row: 2 },
+    { ex: 648, em: 666, label: "Cy5 648→666", row: 2 },
+    { ex: 494, em: 518, label: "FITC 494→518", row: 3 },
+    { ex: 650, em: 668, label: "AF647 650→668", row: 3 },
+  ];
+  const rowY = (r: 1 | 2 | 3) => (r === 1 ? 250 : r === 2 ? 286 : 322);
+
+  return (
+    <figure className="figure">
+      <svg viewBox={`0 0 ${W} 356`} role="img" aria-labelledby="wl-fig-title wl-fig-desc" style={{ maxWidth: W + 40 }}>
+        <title id="wl-fig-title">{t("測定波長の早見図", "Measurement wavelengths at a glance")}</title>
+        <desc id="wl-fig-desc">
+          {t(
+            "250〜800 nm の数直線。上側に吸光測定の代表的な波長(A280は280 nm、pNPPとABTSは約405〜410 nm、停止後のTMBは450 nm、OPDは492 nm、BCAは562 nm、Bradfordは595 nm、Pierce 660 nm法は660 nm、Lowry系は750 nm)を並べ、下側に蛍光の励起波長から蛍光波長への移動(DAPIは358から461 nm、Qubit・Quant-iTのタンパク質アッセイは470から570 nm、EGFPは488から507 nm、mCherryは587から610 nm、FITCは494から518 nm、Cy5は648から666 nm、Alexa Fluor 647は650から668 nm)を矢印で示している。",
+            "A number line from 250 to 800 nm. Above it are typical absorbance wavelengths: A280 at 280 nm, pNPP and ABTS near 405-410 nm, stopped TMB at 450 nm, OPD at 492 nm, BCA at 562 nm, Bradford at 595 nm, the Pierce 660 nm assay at 660 nm and Lowry-type assays at 750 nm. Below it, arrows run from excitation to emission: DAPI 358 to 461 nm, the Qubit and Quant-iT protein assays 470 to 570 nm, EGFP 488 to 507 nm, mCherry 587 to 610 nm, FITC 494 to 518 nm, Cy5 648 to 666 nm and Alexa Fluor 647 650 to 668 nm.",
+          )}
+        </desc>
+        <defs>
+          <linearGradient id="wl-vis" x1="0" x2="1">
+            <stop offset="0" stopColor="#6a2fb5" /><stop offset="0.12" stopColor="#2b4cd8" />
+            <stop offset="0.27" stopColor="#1aa5c8" /><stop offset="0.42" stopColor="#36b84a" />
+            <stop offset="0.56" stopColor="#e3d21c" /><stop offset="0.66" stopColor="#ef8b1e" />
+            <stop offset="0.78" stopColor="#d6262b" /><stop offset="1" stopColor="#5b1417" />
+          </linearGradient>
+          <marker id="wl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" className="svg-b" />
+          </marker>
+        </defs>
+
+        <text x="16" y="30" className="svg-small">{t("吸光：測定する波長", "Absorbance: the wavelength you read")}</text>
+
+        {/* 紫外部(目には見えない領域) */}
+        <rect x={X(250)} y={BAND_Y} width={X(380) - X(250)} height={BAND_H} className="svg-card svg-stroke" strokeWidth="1" />
+        <text x={(X(250) + X(380)) / 2} y={BAND_Y + 15} textAnchor="middle" className="svg-small">{t("紫外", "UV")}</text>
+        {/* 可視部 */}
+        <rect x={X(380)} y={BAND_Y} width={X(780) - X(380)} height={BAND_H} fill="url(#wl-vis)" />
+        <rect x={X(780)} y={BAND_Y} width={X(800) - X(780)} height={BAND_H} className="svg-card svg-stroke" strokeWidth="1" />
+        <rect x={X(250)} y={BAND_Y} width={X(800) - X(250)} height={BAND_H} fill="none" className="svg-stroke" strokeWidth="1" />
+
+        {/* 目盛り */}
+        {[300, 400, 500, 600, 700, 800].map((nm) => (
+          <g key={nm}>
+            <line x1={X(nm)} y1={BAND_Y + BAND_H} x2={X(nm)} y2={BAND_Y + BAND_H + 6} className="svg-stroke" strokeWidth="1" />
+            <text x={X(nm)} y={BAND_Y + BAND_H + 20} textAnchor="middle" className="svg-small">{nm}</text>
+          </g>
+        ))}
+        <text x="16" y={BAND_Y + BAND_H + 20} className="svg-small">nm</text>
+
+        {/* 吸光の代表波長 */}
+        {abs.map((m) => {
+          const top = m.tier === 1 ? 70 : 112;
+          return (
+            <g key={m.label}>
+              <line x1={X(m.nm)} y1={top} x2={X(m.nm)} y2={BAND_Y} className="svg-stroke" strokeWidth="1" strokeDasharray="3 3" />
+              <circle cx={X(m.nm)} cy={BAND_Y} r="3.5" className="svg-ink" />
+              <text x={X(m.nm)} y={top - 16} textAnchor="middle" className="svg-text">{m.nm === 408 ? "405–410" : m.nm}</text>
+              <text x={X(m.nm)} y={top - 2} textAnchor="middle" className="svg-small">{m.label}</text>
+            </g>
+          );
+        })}
+
+        <text x="16" y="232" className="svg-small">{t("蛍光：励起 → 蛍光", "Fluorescence: excitation → emission")}</text>
+
+        {/* 蛍光の励起→蛍光 */}
+        {flu.map((f) => {
+          const y = rowY(f.row);
+          return (
+            <g key={f.label}>
+              <line x1={X(f.ex)} y1={y} x2={X(f.em) - 3} y2={y} className="svg-stroke-b" strokeWidth="2" markerEnd="url(#wl-arrow)" />
+              <circle cx={X(f.ex)} cy={y} r="2.8" className="svg-b" />
+              <text x={X(f.ex)} y={y - 8} className="svg-small">{f.label}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption>
+        {t(
+          "代表的な測定波長の位置関係。数値は本文の表と出典を参照してください。同じ色素でも、製品・緩衝液・出典によって数nm異なります。",
+          "Where the common measurement wavelengths sit. See the tables and sources below for the numbers; the same dye can differ by a few nm between products, buffers and sources.",
+        )}
+      </figcaption>
+    </figure>
+  );
+}
