@@ -48,7 +48,7 @@ export default function Page() {
           <div className="cta tool">
             <p className="cta-title">Protein Complex Prep Calculator</p>
             <p>Features and price are on the store page.</p>
-            <a className="cta-btn" href={EXCEL_URL} target="_blank" rel="noopener noreferrer">Go to the store page</a>
+            <a className="cta-btn" href="/en/booth" target="_blank" rel="noopener noreferrer">Go to the store page</a>
           </div>
         ) : (
           <div className="cta excel">

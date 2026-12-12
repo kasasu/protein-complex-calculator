@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Zen_Kaku_Gothic_New } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "../app/globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { HTML_LANG, OG_LOCALE, SITE, localePath, type Locale } from "@/lib/i18n";
@@ -52,6 +53,7 @@ export default function RootShell({ locale, children }: { locale: Locale; childr
         <SiteHeader />
         {children}
         <SiteFooter locale={locale} />
+        <Analytics />
       </body>
     </html>
   );

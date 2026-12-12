@@ -30,10 +30,11 @@ export default function Page() {
         <p>The site runs on a hosting service (Vercel), and that service may record ordinary web server access logs: time of access, originating IP address, the URL requested and the browser type. These are used to operate the site and investigate faults, not to identify individuals.</p>
 
         <h2>4. Cookies and analytics</h2>
-        <p>As of the date above, this site uses <strong>no analytics tools, no advertising and no tracking cookies of any kind</strong>.</p>
+        <p>This site uses <strong>no advertising and no tracking cookies</strong>.</p>
+        <p>To understand how the site is used (page views per page, referrers, country, region and city, browser and device type, and how many times visitors go on to the Excel version&apos;s store page), the site uses Vercel Inc.&apos;s &quot;Vercel Web Analytics&quot;. According to Vercel, the service uses no third-party cookies; visitors are distinguished by a hash created from the incoming request, that session information is discarded automatically after 24 hours, and the data is not stored in a way that ties it to an individual or to an IP address. The values you enter in the calculator are never sent.</p>
         <p>The site is registered with Google Search Console so its appearance in search results can be checked. That shows information about Google&apos;s search results; it does not track visitors to this site.</p>
         <p>The web font used in the body text is fetched at build time and served from this site&apos;s own server, so no visitor request reaches a font provider.</p>
-        <p>If analytics or advertising are introduced later and cookies come into use, this policy will be updated here to name the providers involved, describe what is collected, and explain how to opt out.</p>
+        <p>If other analytics tools or advertising are introduced later and cookies come into use, this policy will be updated here to name the providers involved, describe what is collected, and explain how to opt out.</p>
 
         <h2>5. External links</h2>
         <p>This site links to external pages such as manufacturers&apos; technical documentation and published papers. For how those pages handle information, see their own privacy policies.</p>

@@ -48,7 +48,7 @@ export default function Page() {
           <div className="cta tool">
             <p className="cta-title">Excel版 Protein Complex Prep Calculator</p>
             <p>詳しい機能や価格は販売ページをご確認ください。</p>
-            <a className="cta-btn" href={EXCEL_URL} target="_blank" rel="noopener noreferrer">販売ページを見る</a>
+            <a className="cta-btn" href="/booth" target="_blank" rel="noopener noreferrer">販売ページを見る</a>
           </div>
         ) : (
           <div className="cta excel">

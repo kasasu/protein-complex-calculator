@@ -183,7 +183,7 @@ export function ExcelCta({ children, locale = "ja" }: { children: ReactNode; loc
       <p>{children}</p>
       <p className="cta-links">
         <Link href={excelPageFor(locale).path}>{u.ctaExcelLink}</Link>
-        {EXCEL_URL && <a className="cta-btn sub" href={EXCEL_URL} target="_blank" rel="noopener noreferrer">{u.ctaExcelBuy}</a>}
+        {EXCEL_URL && <a className="cta-btn sub" href={locale === "en" ? "/en/booth" : "/booth"} target="_blank" rel="noopener noreferrer">{u.ctaExcelBuy}</a>}
       </p>
     </div>
   );
