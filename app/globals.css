@@ -18,7 +18,7 @@ h1 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 4px; letter-spacing: .01em
 h2 { font-size: 1.05rem; margin: 0 0 12px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .protein { border-left: 4px solid var(--c); padding-left: 12px; margin-bottom: 14px; }
-.protein.a { --c: var(--a); } .protein.b { --c: var(--b); }
+.protein.a { --c: var(--a); --c-soft: var(--a-soft); } .protein.b { --c: var(--b); --c-soft: var(--b-soft); }
 .protein h3 { margin: 0 0 8px; font-size: .98rem; color: var(--c); }
 label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
 .field { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
@@ -193,3 +193,25 @@ summary { cursor: pointer; font-weight: 500; }
 .lang-switch:hover { border-color: var(--ink); }
 .lang-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 520px) { .site-header-inner { position: relative; } .lang-switch { position: absolute; top: 10px; right: 16px; } }
+
+/* ===== 分子量の単位(kDa/Da)を「押して切り替えられる」と分かる見た目にする ===== */
+.field .unit-wrap { position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; margin: 3px 4px 3px 0; }
+/* 自前の▼。pointer-events:none でクリックはそのまま select に届く */
+.field .unit-wrap::after {
+  content: ""; position: absolute; right: 10px; top: 50%; margin-top: -2px;
+  width: 0; height: 0; pointer-events: none;
+  border-left: 4px solid transparent; border-right: 4px solid transparent;
+  border-top: 5px solid var(--c, var(--muted));
+}
+.field .unit-select {
+  -webkit-appearance: none; appearance: none;
+  flex: 0 0 auto; min-width: 0;
+  padding: 8px 26px 8px 11px;
+  border: 1px solid var(--c, var(--line)); border-radius: 6px;
+  background: var(--c-soft, var(--card)); color: var(--c, var(--ink));
+  font-weight: 600; line-height: 1.25; cursor: pointer;
+}
+.field .unit-select:hover { box-shadow: inset 0 0 0 1px var(--c, var(--line)); }
+.field .unit-select:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+/* select の option は OS 側の描画なので、配色は既定に戻す */
+.field .unit-select option { color: var(--ink); background: var(--card); font-weight: 400; }

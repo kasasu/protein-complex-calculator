@@ -13,9 +13,11 @@ const EXAMPLE: Fields = { mwA: "50", concA: "2", mwB: "30", concB: "5", ratioA: 
 
 function UnitSelect({ id, protein, value, onChange, t }: { id: string; protein: string; value: MwUnit; onChange: (u: MwUnit) => void; t: Dict }) {
   return (
-    <select id={id} className="unit-select" aria-label={t.mwUnitAria(protein)} value={value} onChange={(e) => onChange(e.target.value as MwUnit)}>
-      <option value="kDa">kDa</option><option value="Da">Da</option>
-    </select>
+    <span className="unit-wrap">
+      <select id={id} className="unit-select" aria-label={t.mwUnitAria(protein)} value={value} onChange={(e) => onChange(e.target.value as MwUnit)}>
+        <option value="kDa">kDa</option><option value="Da">Da</option>
+      </select>
+    </span>
   );
 }
 
