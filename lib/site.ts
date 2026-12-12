@@ -20,6 +20,15 @@ export const SITE_URL = resolveSiteUrl();
  * NEXT_PUBLIC_EXCEL_URL を設定すると /excel ページと記事内の案内に購入ボタンが表示される。未設定ならボタンは出さない。
  */
 export const EXCEL_URL = process.env.NEXT_PUBLIC_EXCEL_URL?.trim() || "";
+/**
+ * 運営者名と連絡先。環境変数で設定する(Vercelの Settings > Environment Variables)。
+ *  NEXT_PUBLIC_OPERATOR_NAME … 利用規約・プライバシーポリシーに表示する運営者名
+ *  NEXT_PUBLIC_CONTACT_EMAIL … 問い合わせ先メールアドレス
+ * 未設定の場合、連絡先の行は表示されない(誤った連絡先を載せないため)。
+ */
+export const OPERATOR_NAME = process.env.NEXT_PUBLIC_OPERATOR_NAME?.trim() || "";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
+
 export const SITE_NAME = "Protein Complex Calculator";
 export const SITE_TITLE = "Protein Complex Calculator | タンパク質複合体調製計算機";
 export const SITE_DESCRIPTION =

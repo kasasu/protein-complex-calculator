@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { excelPageFor, pagesIn, sectionsFor } from "@/lib/pages";
+import { excelPageFor, legalList, pagesIn, sectionsFor } from "@/lib/pages";
 import { UI, localePath, type Locale } from "@/lib/i18n";
 
 /** サイト共通フッター。全記事への内部リンクを置き、どのページからも計算ツールへ戻れるようにする。 */
@@ -24,6 +24,9 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
           </div>
         ))}
       </div>
+      <p className="footer-legal">
+        {legalList(locale).map((p) => <Link key={p.path} href={p.path}>{p.shortTitle}</Link>)}
+      </p>
       <p className="footer-note">{u.footerNote}</p>
     </footer>
   );

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { PAGES, PAGES_EN, SECTIONS, EXCEL_PAGE } from "./pages";
+import { PAGES, PAGES_EN, SECTIONS, EXCEL_PAGE, LEGAL_PAGES, legalList, pagesIn } from "./pages";
 import { calculate } from "./calc";
 import { analyzeForm } from "./form";
 import { MSG } from "./messages";
@@ -185,5 +185,48 @@ describe("測定波長の早見表の記事", () => {
     expect(cited.tmbStopped).toBeGreaterThan(cited.pnpp);
     expect(cited.abts).toBeLessThan(cited.opd);
     expect(cited.lowry).toBeGreaterThan(cited.pierce660);
+  });
+});
+
+describe("利用規約・プライバシーポリシー", () => {
+  it("日英そろっていて、相互にaltを指している", () => {
+    for (const key of ["terms", "privacy"] as const) {
+      const ja = LEGAL_PAGES.ja[key];
+      const en = LEGAL_PAGES.en[key];
+      expect(ja.alt).toBe(en.path);
+      expect(en.alt).toBe(ja.path);
+      expect(en.path.startsWith("/en/")).toBe(true);
+      expect(ja.path.startsWith("/en")).toBe(false);
+    }
+  });
+
+  it("記事一覧には混ざらない", () => {
+    const legalPaths = [...legalList("ja"), ...legalList("en")].map((p) => p.path);
+    for (const p of [...PAGES, ...PAGES_EN]) expect(legalPaths).not.toContain(p.path);
+    expect(pagesIn("guide", "ja").some((p) => legalPaths.includes(p.path))).toBe(false);
+    expect(pagesIn("tips", "ja").some((p) => legalPaths.includes(p.path))).toBe(false);
+  });
+
+  it("sitemapに日英4ページとも載り、優先度は記事より低い", () => {
+    const entries = sitemap();
+    for (const p of [...legalList("ja"), ...legalList("en")]) {
+      const e = entries.find((x) => x.url.endsWith(p.path));
+      expect(e, p.path).toBeTruthy();
+      expect(e!.priority!).toBeLessThan(0.5);
+    }
+  });
+
+  it("英語版のタイトル・説明に日本語が混ざらない", () => {
+    const jp = /[ぁ-んァ-ヶ一-龠]/;
+    for (const p of legalList("en")) {
+      expect(jp.test(p.title), p.path).toBe(false);
+      expect(jp.test(p.description), p.path).toBe(false);
+    }
+  });
+
+  it("パスとタイトルが他のページと重複しない", () => {
+    const all = [...PAGES, ...PAGES_EN, ...legalList("ja"), ...legalList("en")];
+    expect(new Set(all.map((p) => p.path)).size).toBe(all.length);
+    expect(new Set(all.map((p) => p.title)).size).toBe(all.length);
   });
 });

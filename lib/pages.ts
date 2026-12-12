@@ -274,6 +274,51 @@ export const EXCEL_PAGE_EN = {
 
 export const excelPageFor = (locale: Locale) => (locale === "ja" ? EXCEL_PAGE : EXCEL_PAGE_EN);
 
+/** 利用規約・プライバシーポリシー。記事ではないので一覧・関連記事には出さず、フッターとsitemapにだけ載せる。 */
+export interface LegalPage { path: string; alt: string; title: string; shortTitle: string; description: string; updated: string }
+
+export const LEGAL_PAGES: Record<Locale, { terms: LegalPage; privacy: LegalPage }> = {
+  ja: {
+    terms: {
+      path: "/terms", alt: "/en/terms",
+      title: "利用規約・免責事項｜Protein Complex Calculator",
+      shortTitle: "利用規約・免責事項",
+      description:
+        "Protein Complex Calculatorの利用規約と免責事項。計算結果と記事内容の位置づけ、研究用途に限ること、著作権と商標の取り扱い、外部リンクについて定めています。",
+      updated: "2026-12-12",
+    },
+    privacy: {
+      path: "/privacy", alt: "/en/privacy",
+      title: "プライバシーポリシー｜Protein Complex Calculator",
+      shortTitle: "プライバシーポリシー",
+      description:
+        "Protein Complex Calculatorのプライバシーポリシー。入力値はブラウザ内だけで処理し送信しないこと、Cookieと解析ツールの利用状況、連絡先について記載しています。",
+      updated: "2026-12-12",
+    },
+  },
+  en: {
+    terms: {
+      path: "/en/terms", alt: "/terms",
+      title: "Terms of use and disclaimer | Protein Complex Calculator",
+      shortTitle: "Terms and disclaimer",
+      description:
+        "Terms of use and disclaimer for Protein Complex Calculator: what the calculated values and articles are, research use only, copyright and trademarks, and external links.",
+      updated: "2026-12-12",
+    },
+    privacy: {
+      path: "/en/privacy", alt: "/privacy",
+      title: "Privacy policy | Protein Complex Calculator",
+      shortTitle: "Privacy policy",
+      description:
+        "Privacy policy for Protein Complex Calculator: what you type stays in your browser and is never sent to a server, which cookies and analytics are in use, and how to get in touch.",
+      updated: "2026-12-12",
+    },
+  },
+};
+
+export const legalPagesFor = (locale: Locale) => LEGAL_PAGES[locale];
+export const legalList = (locale: Locale): LegalPage[] => [LEGAL_PAGES[locale].terms, LEGAL_PAGES[locale].privacy];
+
 
 export const allPages = (locale: Locale) => (locale === "ja" ? PAGES : PAGES_EN);
 
