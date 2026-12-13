@@ -3,7 +3,7 @@ import { PAGES, PAGES_EN, SECTIONS, EXCEL_PAGE, LEGAL_PAGES, legalList, pagesIn 
 import { calculate } from "./calc";
 import { analyzeForm } from "./form";
 import { MSG } from "./messages";
-import { pickExcelUrl } from "./site";
+import { hasDisclosureChannelFrom, hasOperatorInfoFrom, pickExcelUrl } from "./site";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 
@@ -252,5 +252,44 @@ describe("販売ページURLの言語切り替え", () => {
   it("どちらも未設定なら空文字(ボタンを出さない)", () => {
     expect(pickExcelUrl("ja", "", "")).toBe("");
     expect(pickExcelUrl("en", "", "")).toBe("");
+  });
+});
+
+describe("運営者セクションの表示判定", () => {
+  it("すべて未設定なら見出しごと出さない", () => {
+    expect(hasOperatorInfoFrom("", "", "")).toBe(false);
+    expect(hasOperatorInfoFrom("  ", " ", "  ")).toBe(false);
+  });
+
+  it("運営者名だけでも表示する", () => {
+    expect(hasOperatorInfoFrom("Protein Complex Calculator", "", "")).toBe(true);
+  });
+
+  it("特商法表記のURLだけでも表示する", () => {
+    expect(hasOperatorInfoFrom("", "", "https://protein-complex.booth.pm/about")).toBe(true);
+  });
+
+  it("連絡先だけでも表示する", () => {
+    expect(hasOperatorInfoFrom("", "a@example.com", "")).toBe(true);
+  });
+});
+
+describe("開示請求の窓口の有無", () => {
+  it("窓口が無ければ開示の約束を書かない", () => {
+    expect(hasDisclosureChannelFrom("", "")).toBe(false);
+    expect(hasDisclosureChannelFrom(" ", "  ")).toBe(false);
+  });
+
+  it("メールだけでも窓口になる", () => {
+    expect(hasDisclosureChannelFrom("a@example.com", "")).toBe(true);
+  });
+
+  it("特商法表記のURLだけでも窓口になる", () => {
+    expect(hasDisclosureChannelFrom("", "https://protein-complex.booth.pm/about")).toBe(true);
+  });
+
+  it("運営者名だけでは窓口にならない(名前は請求先ではない)", () => {
+    expect(hasOperatorInfoFrom("protein-complex", "", "")).toBe(true);
+    expect(hasDisclosureChannelFrom("", "")).toBe(false);
   });
 });

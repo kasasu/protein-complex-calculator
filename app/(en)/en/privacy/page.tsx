@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Article";
 import { LEGAL_PAGES } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
-import { CONTACT_EMAIL, OPERATOR_NAME, SITE_NAME } from "@/lib/site";
+import OperatorInfo from "@/components/OperatorInfo";
+import { SITE_NAME } from "@/lib/site";
 
 const page = LEGAL_PAGES.en.privacy;
 export const metadata: Metadata = pageMetadata({
@@ -49,10 +50,7 @@ export default function Page() {
         <p>This policy may be changed without notice. A change applies from the moment it is published on this page.</p>
 
         <h2>9. Contact</h2>
-        {OPERATOR_NAME ? <p>Operator: {OPERATOR_NAME}</p> : null}
-        {CONTACT_EMAIL
-          ? <p>Questions about this policy: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-          : null}
+        <OperatorInfo locale="en" />
         <p>Please also see the <Link href="/en/terms">terms of use and disclaimer</Link>.</p>
       </article>
     </main>

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Article";
 import { LEGAL_PAGES } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
-import { CONTACT_EMAIL, OPERATOR_NAME, SITE_NAME } from "@/lib/site";
+import OperatorInfo from "@/components/OperatorInfo";
+import { SITE_NAME } from "@/lib/site";
 
 const page = LEGAL_PAGES.ja.privacy;
 export const metadata: Metadata = pageMetadata({
@@ -49,10 +50,7 @@ export default function Page() {
         <p>本ポリシーは、必要に応じて予告なく変更することがあります。変更後の内容は、本ページに掲載した時点から適用されます。</p>
 
         <h2>9. お問い合わせ</h2>
-        {OPERATOR_NAME ? <p>運営者: {OPERATOR_NAME}</p> : null}
-        {CONTACT_EMAIL
-          ? <p>本ポリシーに関するお問い合わせ先: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-          : null}
+        <OperatorInfo locale="ja" />
         <p>あわせて<Link href="/terms">利用規約・免責事項</Link>もご確認ください。</p>
       </article>
     </main>

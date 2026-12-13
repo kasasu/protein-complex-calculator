@@ -37,12 +37,39 @@ export function pickExcelUrl(locale: "ja" | "en", ja: string, en: string): strin
 export const excelUrlFor = (locale: "ja" | "en") => pickExcelUrl(locale, EXCEL_URL, EXCEL_URL_EN);
 /**
  * 運営者名と連絡先。環境変数で設定する(Vercelの Settings > Environment Variables)。
- *  NEXT_PUBLIC_OPERATOR_NAME … 利用規約・プライバシーポリシーに表示する運営者名
+ *  NEXT_PUBLIC_OPERATOR_NAME … 利用規約・プライバシーポリシーに表示する屋号(販売ページのショップ名)。
+ *    「〇〇の名義で個人が運営しています」と表示されるため、戸籍上の氏名を入れないこと。
+ *    氏名そのものは掲載せず、請求があったときに開示する運用を前提にしている。
  *  NEXT_PUBLIC_CONTACT_EMAIL … 問い合わせ先メールアドレス
  * 未設定の場合、連絡先の行は表示されない(誤った連絡先を載せないため)。
  */
 export const OPERATOR_NAME = process.env.NEXT_PUBLIC_OPERATOR_NAME?.trim() || "";
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
+
+/**
+ * 特定商取引法に基づく表記のURL(販売プラットフォーム側のページ)。
+ * 本サイト自体は注文を受け付けないが、有料製品を案内しているため導線を置く。
+ *  NEXT_PUBLIC_LEGAL_NOTICE_URL … 例: https://protein-complex.booth.pm/about
+ */
+export const LEGAL_NOTICE_URL = process.env.NEXT_PUBLIC_LEGAL_NOTICE_URL?.trim() || "";
+
+/**
+ * 運営者セクションに出せる情報が1つでもあるか。
+ * すべて未設定のときは見出しごと省く(見出しだけ残って中身が空になるのを防ぐ)。
+ */
+export function hasOperatorInfoFrom(name: string, email: string, legal: string): boolean {
+  return Boolean(name.trim() || email.trim() || legal.trim());
+}
+
+export const HAS_OPERATOR_INFO = hasOperatorInfoFrom(OPERATOR_NAME, CONTACT_EMAIL, LEGAL_NOTICE_URL);
+
+/**
+ * 開示を請求できる窓口(メールまたは特商法表記ページ)があるか。
+ * 窓口が無いまま「請求があれば開示します」とだけ書くと、請求のしようがない案内になるため。
+ */
+export function hasDisclosureChannelFrom(email: string, legal: string): boolean {
+  return Boolean(email.trim() || legal.trim());
+}
 
 export const SITE_NAME = "Protein Complex Calculator";
 export const SITE_TITLE = "Protein Complex Calculator | タンパク質複合体調製計算機";

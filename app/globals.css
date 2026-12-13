@@ -145,6 +145,8 @@ summary { cursor: pointer; font-weight: 500; }
 .cta-btn { display: inline-block; background: var(--a); color: #fff !important; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 8px; }
 .cta-btn.sub { background: var(--ink); color: var(--card) !important; padding: 7px 14px; font-weight: 500; }
 .cta-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 !important; }
+.cta-note { margin: 10px 0 0 !important; font-size: .85rem; }
+.cta-note a { color: var(--muted); }
 .faq-item { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .faq-item h3 { margin-top: 18px; }
 .references ol { font-size: .9rem; }

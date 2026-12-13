@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Article";
 import { LEGAL_PAGES } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
-import { CONTACT_EMAIL, OPERATOR_NAME, SITE_NAME } from "@/lib/site";
+import OperatorInfo from "@/components/OperatorInfo";
+import { HAS_OPERATOR_INFO, SITE_NAME } from "@/lib/site";
 
 const page = LEGAL_PAGES.en.terms;
 export const metadata: Metadata = pageMetadata({
@@ -61,9 +62,12 @@ export default function Page() {
         <h2>10. Changes to these terms</h2>
         <p>These terms may be changed without notice. A change takes effect when it is published on this page.</p>
 
-        <h2>11. Operator</h2>
-        {OPERATOR_NAME ? <p>Operator: {OPERATOR_NAME}</p> : null}
-        {CONTACT_EMAIL ? <p>Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p> : null}
+        {HAS_OPERATOR_INFO ? (
+          <>
+            <h2>11. Operator</h2>
+            <OperatorInfo locale="en" />
+          </>
+        ) : null}
       </article>
     </main>
   );

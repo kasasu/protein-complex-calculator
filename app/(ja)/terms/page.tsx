@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Article";
 import { LEGAL_PAGES } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
-import { CONTACT_EMAIL, OPERATOR_NAME, SITE_NAME } from "@/lib/site";
+import OperatorInfo from "@/components/OperatorInfo";
+import { HAS_OPERATOR_INFO, SITE_NAME } from "@/lib/site";
 
 const page = LEGAL_PAGES.ja.terms;
 export const metadata: Metadata = pageMetadata({
@@ -61,9 +62,12 @@ export default function Page() {
         <h2>10. 規約の変更</h2>
         <p>本規約は、必要に応じて予告なく変更することがあります。変更後の規約は、本ページに掲載した時点から効力を生じます。</p>
 
-        <h2>11. 運営者</h2>
-        {OPERATOR_NAME ? <p>運営者: {OPERATOR_NAME}</p> : null}
-        {CONTACT_EMAIL ? <p>連絡先: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p> : null}
+        {HAS_OPERATOR_INFO ? (
+          <>
+            <h2>11. 運営者</h2>
+            <OperatorInfo locale="ja" />
+          </>
+        ) : null}
       </article>
     </main>
   );

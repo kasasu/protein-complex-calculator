@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, DataTable } from "@/components/Article";
 import { EXCEL_PAGE } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
-import { excelUrlFor } from "@/lib/site";
+import { LEGAL_NOTICE_URL, excelUrlFor } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: EXCEL_PAGE.title, description: EXCEL_PAGE.description, path: EXCEL_PAGE.path,
@@ -56,6 +56,12 @@ export default function Page() {
             <p>販売ページは準備中です。</p>
           </div>
         )}
+
+        {LEGAL_NOTICE_URL ? (
+          <p className="cta-note">
+            <a href={LEGAL_NOTICE_URL} target="_blank" rel="noopener noreferrer">特定商取引法に基づく表記</a>
+          </p>
+        ) : null}
 
         <h2>関連する解説記事</h2>
         <ul>

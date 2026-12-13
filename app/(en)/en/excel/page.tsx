@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, DataTable } from "@/components/Article";
 import { EXCEL_PAGE_EN } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
-import { excelUrlFor } from "@/lib/site";
+import { LEGAL_NOTICE_URL, excelUrlFor } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: EXCEL_PAGE_EN.title, description: EXCEL_PAGE_EN.description, path: EXCEL_PAGE_EN.path,
@@ -56,6 +56,14 @@ export default function Page() {
             <p>The store page is not open yet.</p>
           </div>
         )}
+
+        {LEGAL_NOTICE_URL ? (
+          <p className="cta-note">
+            <a href={LEGAL_NOTICE_URL} target="_blank" rel="noopener noreferrer">
+              Statement under the Japanese Act on Specified Commercial Transactions
+            </a>
+          </p>
+        ) : null}
 
         <h2>Related guides</h2>
         <ul>
