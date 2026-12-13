@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, DataTable } from "@/components/Article";
 import { EXCEL_PAGE } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
-import { EXCEL_URL } from "@/lib/site";
+import { excelUrlFor } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: EXCEL_PAGE.title, description: EXCEL_PAGE.description, path: EXCEL_PAGE.path,
@@ -44,7 +44,7 @@ export default function Page() {
           <li>微量分取を避けるための事前希釈を、分取量・Buffer量まで含めて管理したい方</li>
         </ul>
 
-        {EXCEL_URL ? (
+        {excelUrlFor("ja") ? (
           <div className="cta tool">
             <p className="cta-title">Excel版 Protein Complex Prep Calculator</p>
             <p>詳しい機能や価格は販売ページをご確認ください。</p>

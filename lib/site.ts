@@ -17,9 +17,24 @@ export const SITE_URL = resolveSiteUrl();
 
 /**
  * Excel版(Protein Complex Prep Calculator)の販売・紹介ページURL。
- * NEXT_PUBLIC_EXCEL_URL を設定すると /excel ページと記事内の案内に購入ボタンが表示される。未設定ならボタンは出さない。
+ * 日本語版と英語版はBOOTH上で別商品のため、言語ごとに設定する。
+ *  NEXT_PUBLIC_EXCEL_URL    … 日本語版の販売ページ
+ *  NEXT_PUBLIC_EXCEL_URL_EN … 英語版の販売ページ
+ * どちらかを設定すると /excel ページと記事内の案内に購入ボタンが表示される。未設定ならボタンは出さない。
  */
 export const EXCEL_URL = process.env.NEXT_PUBLIC_EXCEL_URL?.trim() || "";
+export const EXCEL_URL_EN = process.env.NEXT_PUBLIC_EXCEL_URL_EN?.trim() || "";
+
+/**
+ * 言語に対応する販売ページURLを選ぶ。英語版が未設定のときは日本語版にフォールバックする
+ * (リンク切れや「準備中」表示で購入機会を失うより、日本語の販売ページに案内するほうがまし)。
+ * lib/i18n.ts が lib/site.ts を参照しているため、循環参照を避けて Locale 型はインラインで書く。
+ */
+export function pickExcelUrl(locale: "ja" | "en", ja: string, en: string): string {
+  return locale === "en" ? en || ja : ja;
+}
+
+export const excelUrlFor = (locale: "ja" | "en") => pickExcelUrl(locale, EXCEL_URL, EXCEL_URL_EN);
 /**
  * 運営者名と連絡先。環境変数で設定する(Vercelの Settings > Environment Variables)。
  *  NEXT_PUBLIC_OPERATOR_NAME … 利用規約・プライバシーポリシーに表示する運営者名

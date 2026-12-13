@@ -3,6 +3,7 @@ import { PAGES, PAGES_EN, SECTIONS, EXCEL_PAGE, LEGAL_PAGES, legalList, pagesIn 
 import { calculate } from "./calc";
 import { analyzeForm } from "./form";
 import { MSG } from "./messages";
+import { pickExcelUrl } from "./site";
 import sitemap from "../app/sitemap";
 import robots from "../app/robots";
 
@@ -228,5 +229,28 @@ describe("利用規約・プライバシーポリシー", () => {
     const all = [...PAGES, ...PAGES_EN, ...legalList("ja"), ...legalList("en")];
     expect(new Set(all.map((p) => p.path)).size).toBe(all.length);
     expect(new Set(all.map((p) => p.title)).size).toBe(all.length);
+  });
+});
+
+describe("販売ページURLの言語切り替え", () => {
+  const JA = "https://protein-tools.booth.pm/items/9363880";
+  const EN = "https://protein-tools.booth.pm/items/9372334";
+
+  it("日本語は常に日本語版の販売ページを指す", () => {
+    expect(pickExcelUrl("ja", JA, EN)).toBe(JA);
+    expect(pickExcelUrl("ja", JA, "")).toBe(JA);
+  });
+
+  it("英語は英語版の販売ページを指す", () => {
+    expect(pickExcelUrl("en", JA, EN)).toBe(EN);
+  });
+
+  it("英語版が未設定なら日本語版にフォールバックする", () => {
+    expect(pickExcelUrl("en", JA, "")).toBe(JA);
+  });
+
+  it("どちらも未設定なら空文字(ボタンを出さない)", () => {
+    expect(pickExcelUrl("ja", "", "")).toBe("");
+    expect(pickExcelUrl("en", "", "")).toBe("");
   });
 });

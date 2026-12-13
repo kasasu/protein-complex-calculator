@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { allPages, excelPageFor, sectionsFor, type PageEntry } from "@/lib/pages";
 import { UI, localePath, type Locale } from "@/lib/i18n";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, jsonLdHtml, type Crumb, type Faq } from "@/lib/meta";
-import { EXCEL_URL } from "@/lib/site";
+import { excelUrlFor } from "@/lib/site";
 
 export type TocItem = { id: string; label: string };
 export type Reference = { title: string; publisher: string; url: string; note?: string };
@@ -183,7 +183,7 @@ export function ExcelCta({ children, locale = "ja" }: { children: ReactNode; loc
       <p>{children}</p>
       <p className="cta-links">
         <Link href={excelPageFor(locale).path}>{u.ctaExcelLink}</Link>
-        {EXCEL_URL && <a className="cta-btn sub" href={locale === "en" ? "/en/booth" : "/booth"} target="_blank" rel="noopener noreferrer">{u.ctaExcelBuy}</a>}
+        {excelUrlFor(locale) && <a className="cta-btn sub" href={locale === "en" ? "/en/booth" : "/booth"} target="_blank" rel="noopener noreferrer">{u.ctaExcelBuy}</a>}
       </p>
     </div>
   );

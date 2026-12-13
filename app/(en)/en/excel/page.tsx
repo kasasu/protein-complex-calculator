@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, DataTable } from "@/components/Article";
 import { EXCEL_PAGE_EN } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
-import { EXCEL_URL } from "@/lib/site";
+import { excelUrlFor } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: EXCEL_PAGE_EN.title, description: EXCEL_PAGE_EN.description, path: EXCEL_PAGE_EN.path,
@@ -44,7 +44,7 @@ export default function Page() {
           <li>You pre-dilute stocks and want the stock volume, the diluent volume and the final addition tracked together.</li>
         </ul>
 
-        {EXCEL_URL ? (
+        {excelUrlFor("en") ? (
           <div className="cta tool">
             <p className="cta-title">Protein Complex Prep Calculator</p>
             <p>Features and price are on the store page.</p>
