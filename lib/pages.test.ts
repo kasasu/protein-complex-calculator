@@ -233,8 +233,8 @@ describe("利用規約・プライバシーポリシー", () => {
 });
 
 describe("販売ページURLの言語切り替え", () => {
-  const JA = "https://protein-tools.booth.pm/items/9363880";
-  const EN = "https://protein-tools.booth.pm/items/9372334";
+  const JA = "https://protein-complex.booth.pm/items/9363880";
+  const EN = "https://protein-complex.booth.pm/items/9372334";
 
   it("日本語は常に日本語版の販売ページを指す", () => {
     expect(pickExcelUrl("ja", JA, EN)).toBe(JA);
@@ -291,5 +291,18 @@ describe("開示請求の窓口の有無", () => {
   it("運営者名だけでは窓口にならない(名前は請求先ではない)", () => {
     expect(hasOperatorInfoFrom("protein-complex", "", "")).toBe(true);
     expect(hasDisclosureChannelFrom("", "")).toBe(false);
+  });
+});
+
+describe("クローラ設定(回帰防止)", () => {
+  it("robots に Disallow を書かない(noindex を読ませるため)", () => {
+    // /booth と /en/booth は各ページの noindex で除外する。
+    // Disallow を足すとクローラがページを取得できず noindex を読めなくなる。
+    expect(robots().rules).not.toHaveProperty("disallow");
+  });
+
+  it("sitemap に中継ページを載せない", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(urls.some((u) => u.endsWith("/booth") || u.endsWith("/en/booth"))).toBe(false);
   });
 });

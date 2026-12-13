@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/Article";
 import { LEGAL_PAGES } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
 import OperatorInfo from "@/components/OperatorInfo";
-import { SITE_NAME } from "@/lib/site";
+import { HAS_OPERATOR_INFO, SITE_NAME } from "@/lib/site";
 
 const page = LEGAL_PAGES.ja.privacy;
 export const metadata: Metadata = pageMetadata({
@@ -49,8 +49,13 @@ export default function Page() {
         <h2>8. ポリシーの変更</h2>
         <p>本ポリシーは、必要に応じて予告なく変更することがあります。変更後の内容は、本ページに掲載した時点から適用されます。</p>
 
-        <h2>9. お問い合わせ</h2>
-        <OperatorInfo locale="ja" />
+        {HAS_OPERATOR_INFO ? (
+          <>
+            <h2>9. お問い合わせ</h2>
+            <OperatorInfo locale="ja" />
+          </>
+        ) : null}
+
         <p>あわせて<Link href="/terms">利用規約・免責事項</Link>もご確認ください。</p>
       </article>
     </main>

@@ -32,6 +32,12 @@ export function buildRootMetadata(locale: Locale): Metadata {
 
 export const rootViewport: Viewport = { width: "device-width", initialScale: 1 };
 
+/**
+ * 無料の計算ツール自体を表す構造化データ。価格0のOfferを含むため、
+ * トップページ(= そのツールのページ)だけに出す。
+ * 有料Excelへ誘導する /excel にまで「price: 0」を載せると、検索エンジンに
+ * 誤った価格を伝えることになるため、全ページ共通の RootShell からは出さない。
+ */
 const appJsonLd = (locale: Locale) => ({
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -48,13 +54,21 @@ export default function RootShell({ locale, children }: { locale: Locale; childr
   return (
     <html lang={HTML_LANG[locale]}>
       <body className={font.className}>
-        <script type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd(locale)).replace(/</g, "\\u003c") }} />
         <SiteHeader />
         {children}
         <SiteFooter locale={locale} />
         <Analytics />
       </body>
     </html>
+  );
+}
+
+/** トップページ専用。無料ツールを表す WebApplication 構造化データを出す。 */
+export function AppJsonLd({ locale }: { locale: Locale }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(appJsonLd(locale)).replace(/</g, "\\u003c") }}
+    />
   );
 }

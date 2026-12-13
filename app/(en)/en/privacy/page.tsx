@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/Article";
 import { LEGAL_PAGES } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
 import OperatorInfo from "@/components/OperatorInfo";
-import { SITE_NAME } from "@/lib/site";
+import { HAS_OPERATOR_INFO, SITE_NAME } from "@/lib/site";
 
 const page = LEGAL_PAGES.en.privacy;
 export const metadata: Metadata = pageMetadata({
@@ -49,8 +49,13 @@ export default function Page() {
         <h2>8. Changes to this policy</h2>
         <p>This policy may be changed without notice. A change applies from the moment it is published on this page.</p>
 
-        <h2>9. Contact</h2>
-        <OperatorInfo locale="en" />
+        {HAS_OPERATOR_INFO ? (
+          <>
+            <h2>9. Contact</h2>
+            <OperatorInfo locale="en" />
+          </>
+        ) : null}
+
         <p>Please also see the <Link href="/en/terms">terms of use and disclaimer</Link>.</p>
       </article>
     </main>
