@@ -12,8 +12,8 @@ const toc: TocItem[] = [
   { id: "idea", label: "なぜ低濃度から高濃度の順に扱うのか" },
   { id: "how", label: "実際の分注の進め方" },
   { id: "never", label: "順番にかかわらずチップを交換する場面" },
-  { id: "cautions", label: "この方法を使ってはいけない場面" },
-  { id: "summary", label: "まとめ：精度と効率の折り合い" },
+  { id: "cautions", label: "この方法の限界" },
+  { id: "summary", label: "まとめ" },
 ];
 
 const faqs: Faq[] = [
@@ -80,7 +80,7 @@ export default function Page() {
         <li>使用するキットの説明書にチップ交換の指定があるとき。</li>
       </ul>
 
-      <H2 id="cautions">この方法を使ってはいけない場面</H2>
+      <H2 id="cautions">この方法の限界</H2>
       <Callout kind="warn">
         <ul>
           <li>この方法は、チップ交換を常に省略してよいという意味ではありません。</li>
@@ -92,7 +92,7 @@ export default function Page() {
         </ul>
       </Callout>
 
-      <H2 id="summary">まとめ：精度と効率の折り合い</H2>
+      <H2 id="summary">まとめ</H2>
       <p>低濃度から高濃度へ順番に扱うことは、サンプル間の持ち込みによる相対的な影響を抑えるための考え方の一つです。</p>
       <p>ただし、測定精度を優先する場合はチップを交換しましょう。作業効率と測定精度のバランスを考えて使い分けることが重要です。</p>
       <p className="hint">※本記事は実験操作上の工夫を紹介するものであり、すべてのBCAアッセイに適用できる標準操作ではありません。</p>

@@ -12,11 +12,11 @@ const NEB_CLEAVAGE = "https://www.neb.com/en-us/tools-and-resources/usage-guidel
 const toc: TocItem[] = [
   { id: "when", label: "When the insert has no usable restriction site" },
   { id: "idea", label: "What adding the site to the primer does" },
-  { id: "structure", label: "Anatomy of the primer: extra bases, recognition site, annealing region" },
+  { id: "structure", label: "The three regions of the primer" },
   { id: "flow", label: "From design to digestion" },
-  { id: "design", label: "Why the enzyme fails to cut, and how to design around it" },
+  { id: "design", label: "Design checks that avoid the common failures" },
   { id: "seamless", label: "How this differs from seamless cloning" },
-  { id: "summary", label: "Summary: adding a site after the fact" },
+  { id: "summary", label: "Summary" },
 ];
 
 const faqs: Faq[] = [
@@ -59,7 +59,7 @@ export default function Page() {
       <p>A primer does not have to match the template over its whole length. The 3&apos; end has to anneal; the 5&apos; end can carry whatever you like, and it gets copied into the product.</p>
       <p>Add a recognition sequence there, amplify, then digest the product with that enzyme and you have a fragment with the ends you need.</p>
 
-      <H2 id="structure">Anatomy of the primer: extra bases, recognition site, annealing region</H2>
+      <H2 id="structure">The three regions of the primer</H2>
       <p>A primer carrying a restriction site has three parts.</p>
       <PrimerDiagram locale="en" />
       <ol>
@@ -79,7 +79,7 @@ export default function Page() {
         { title: "Purify the fragments as needed and ligate." },
       ]} />
 
-      <H2 id="design">Why the enzyme fails to cut, and how to design around it</H2>
+      <H2 id="design">Design checks that avoid the common failures</H2>
       <h3>1. Put extra bases in front of the site</h3>
       <p>Many restriction enzymes cut poorly when their recognition sequence sits right at the end of a fragment: there is not enough DNA for the enzyme to bind.</p>
       <p>NEB suggest adding six bases upstream of the recognition site as a rule of thumb. The requirement is enzyme-specific, so check the documentation for yours — NEB publish a <a href={NEB_CLEAVAGE} target="_blank" rel="noopener noreferrer">table of the requirement for each enzyme</a>.</p>
@@ -101,7 +101,7 @@ export default function Page() {
       ]} />
       <p>With seamless methods you normally have no recognition sequence to introduce — and no scar left behind by one.</p>
 
-      <H2 id="summary">Summary: adding a site after the fact</H2>
+      <H2 id="summary">Summary</H2>
       <p>A missing restriction site is not a reason to abandon restriction cloning. Put the site on the 5&apos; end of the primer, with a few extra bases in front of it, and the PCR product comes out ready to digest.</p>
       <p>Check the insert for internal sites and the vector for compatible ones before you order the oligos, and the rest is routine.</p>
       <p className="hint">Recognition sequences, the number of extra bases and digest conditions all vary by enzyme. Follow the current documentation from the supplier of the enzyme you use.</p>

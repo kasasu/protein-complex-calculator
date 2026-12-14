@@ -11,10 +11,10 @@ const LGK101 = "https://www.cosmobiousa.com/content/document/toyobo/tyb-lgk-101_
 const toc: TocItem[] = [
   { id: "when", label: "When you are unsure the transformation will give colonies" },
   { id: "maker", label: "What the manual specifies" },
-  { id: "lab", label: "The conditions that gave colonies" },
+  { id: "lab", label: "Conditions that gave colonies for us" },
   { id: "concentration", label: "Do you need to concentrate the outgrowth?" },
-  { id: "cautions", label: "Cautions: conditions differ by product version" },
-  { id: "summary", label: "Summary: setting the conditions" },
+  { id: "cautions", label: "Conditions that change the outcome, and what to watch" },
+  { id: "summary", label: "Summary" },
 ];
 
 const faqs: Faq[] = [
@@ -65,7 +65,7 @@ export default function Page() {
         <p>There is a successor product, Ligation high Ver.2 (LGK-201), with different recommended conditions. Check the manual for the version you actually have.</p>
       </Callout>
 
-      <H2 id="lab">The conditions that gave colonies</H2>
+      <H2 id="lab">Conditions that gave colonies for us</H2>
       <p><SourceBadge kind="lab" locale="en" /></p>
       <DataTable caption="One set of conditions that produced colonies" head={["", "Condition"]} rows={[
         ["Ligation reagent", "TOYOBO Ligation high (Ver.1 / LGK-101)"],
@@ -95,7 +95,7 @@ export default function Page() {
           body: <p>Pellet the outgrowth, resuspend in a small volume, and plate the lot.</p> },
       ]} />
 
-      <H2 id="cautions">Cautions: conditions differ by product version</H2>
+      <H2 id="cautions">Conditions that change the outcome, and what to watch</H2>
       <Callout kind="warn">
         <ul>
           <li>Whether plating without concentrating gives enough colonies depends on the competence of the cells, the amount of DNA, the outgrowth conditions and how much you plate.</li>
@@ -107,7 +107,7 @@ export default function Page() {
         </ul>
       </Callout>
 
-      <H2 id="summary">Summary: setting the conditions</H2>
+      <H2 id="summary">Summary</H2>
       <p>With Ligation high, the ligation itself is usually not where things go wrong. What happens after it — how much you add to the cells, how you recover them, how much you plate — matters just as much.</p>
       <p>In our hands, 50 ng of vector at 1:3, into DH5α, with an hour of outgrowth and a tenth of it plated, was enough without any concentration step.</p>
       <p>That is one data point, not a guarantee. Start by counting colonies from an unconcentrated plate, and add steps only when the count tells you to.</p>

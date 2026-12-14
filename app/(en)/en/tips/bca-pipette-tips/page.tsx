@@ -12,8 +12,8 @@ const toc: TocItem[] = [
   { id: "idea", label: "Why low to high concentration, and not the reverse" },
   { id: "how", label: "Working through the samples" },
   { id: "never", label: "When to change the tip whatever the order" },
-  { id: "cautions", label: "When not to use this" },
-  { id: "summary", label: "Summary: trading tips against accuracy" },
+  { id: "cautions", label: "Limits of this approach" },
+  { id: "summary", label: "Summary" },
 ];
 
 const faqs: Faq[] = [
@@ -83,7 +83,7 @@ export default function Page() {
         <li>Whenever the kit instructions specify a tip change.</li>
       </ul>
 
-      <H2 id="cautions">When not to use this</H2>
+      <H2 id="cautions">Limits of this approach</H2>
       <Callout kind="warn">
         <ul>
           <li>This does not mean tip changes can generally be skipped.</li>
@@ -95,7 +95,7 @@ export default function Page() {
         </ul>
       </Callout>
 
-      <H2 id="summary">Summary: trading tips against accuracy</H2>
+      <H2 id="summary">Summary</H2>
       <p>Dispensing from dilute to concentrated keeps carryover small relative to the sample receiving it. That is a reason it is sometimes acceptable to reuse a tip, not a reason it always is.</p>
       <p>When the measurement has to be right, change the tip. The rest of the time, the order costs nothing and saves a box of tips.</p>
       <p className="hint">This describes a practical habit, not a standard procedure valid for every BCA assay.</p>

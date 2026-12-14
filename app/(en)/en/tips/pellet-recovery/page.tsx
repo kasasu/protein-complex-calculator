@@ -9,9 +9,9 @@ export const metadata: Metadata = articleMetadata(page);
 
 const toc: TocItem[] = [
   { id: "when", label: "When the pellet is invisible, or comes up with the supernatant" },
-  { id: "why", label: "Where the pellet lands depends on the rotor" },
+  { id: "why", label: "Pellet position in a fixed-angle rotor, and hinge orientation" },
   { id: "how", label: "Removing the supernatant without touching the pellet" },
-  { id: "cautions", label: "Why pellets get lost, and what to watch" },
+  { id: "cautions", label: "What to watch so the pellet is not lost" },
 ];
 
 const faqs: Faq[] = [
@@ -45,7 +45,7 @@ export default function Page() {
         <li>You are processing several samples and want them all handled the same way.</li>
       </ul>
 
-      <H2 id="why">Where the pellet lands depends on the rotor</H2>
+      <H2 id="why">Pellet position in a fixed-angle rotor, and hinge orientation</H2>
       <p><SourceBadge kind="standard" locale="en" /></p>
       <p>Material does not settle straight down. It moves outward, away from the axis of rotation, so where it ends up depends on how the tube is held during the spin.</p>
       <p>In a fixed-angle rotor the tube stays tilted, and the pellet forms low on the wall facing outward. In a swinging-bucket rotor the tube swings horizontal and the pellet forms at the bottom.</p>
@@ -65,7 +65,7 @@ export default function Page() {
         <p>Steps 4 and 5 — following the far wall down, and stopping short of the last of the liquid — are habits rather than documented procedure. Adjust them to how much you need to recover and how firmly the pellet is packed.</p>
       </Callout>
 
-      <H2 id="cautions">Why pellets get lost, and what to watch</H2>
+      <H2 id="cautions">What to watch so the pellet is not lost</H2>
       <Callout kind="warn">
         <ul>
           <li>Pellet position depends on the rotor, its angle, the tube and the run conditions.</li>

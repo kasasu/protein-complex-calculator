@@ -10,10 +10,10 @@ export const metadata: Metadata = articleMetadata(page);
 const toc: TocItem[] = [
   { id: "when", label: "When a bubble is stuck between the glass plates" },
   { id: "how", label: "Stacking two tips to aim the stream" },
-  { id: "points", label: "Why stacking the tips reaches the bubble" },
-  { id: "cautions", label: "Not damaging the gel or the plates" },
+  { id: "points", label: "What stacking tips gets you, and what it does not" },
+  { id: "cautions", label: "Where this applies, and the safety points" },
   { id: "standard", label: "How this relates to the manufacturer's procedure" },
-  { id: "summary", label: "Summary: getting a trapped bubble out" },
+  { id: "summary", label: "Summary" },
 ];
 
 const faqs: Faq[] = [
@@ -63,7 +63,7 @@ export default function Page() {
       ]} />
       <p>Shaping the end this way lets you direct the liquid sideways, into a gap a straight tip cannot address.</p>
 
-      <H2 id="points">Why stacking the tips reaches the bubble</H2>
+      <H2 id="points">What stacking tips gets you, and what it does not</H2>
       <ul>
         <li>No special equipment — ordinary tips do the job.</li>
         <li>Stacking the tips gets the end into a gap that is otherwise out of reach.</li>
@@ -71,7 +71,7 @@ export default function Page() {
         <li>A gentle stream is enough; force risks the gel and the plates.</li>
       </ul>
 
-      <H2 id="cautions">Not damaging the gel or the plates</H2>
+      <H2 id="cautions">Where this applies, and the safety points</H2>
       <Callout kind="warn" title="Before you try it">
         <ul>
           <li>This is for a <strong>polymerised</strong> gel already in the tank. It is not for the casting stage; follow the manufacturer&apos;s procedure there.</li>
@@ -86,12 +86,12 @@ export default function Page() {
         <p>This is practice from our own lab, not a manufacturer-recommended procedure. Adapt the tip combination to your own equipment, and follow the instrument manual.</p>
       </Callout>
 
-      <H2 id="standard">How this relates to the manufacturer's procedure</H2>
+      <H2 id="standard">How this relates to the manufacturer&apos;s procedure</H2>
       <p><SourceBadge kind="standard" locale="en" /></p>
       <p>Gel and tank manufacturers document how to cast and mount gels: pour the gel solution without trapping air, and flush the wells with running buffer by pipette before loading (see the references).</p>
       <p>Nothing here replaces that. It addresses one case those procedures do not cover — buffer that needs to reach an awkward spot between the plates, below the gel.</p>
 
-      <H2 id="summary">Summary: getting a trapped bubble out</H2>
+      <H2 id="summary">Summary</H2>
       <p>If a bubble is stuck between the plates after you have mounted the gel, a large tip with a medium tip pushed into its end, bent to aim the stream, will often shift it.</p>
       <p>It costs nothing and uses what is already on the bench. Just keep the stream gentle and keep the tip off the gel and the glass.</p>
       <p className="hint">This describes practice from one lab, not a standard procedure valid for every tank and every bubble. Adapt it to your own equipment, and work safely.</p>
