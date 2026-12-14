@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Breadcrumbs, DataTable } from "@/components/Article";
 import { EXCEL_PAGE_EN } from "@/lib/pages";
 import { pageMetadata } from "@/lib/meta";
-import { LEGAL_NOTICE_URL, excelUrlFor } from "@/lib/site";
+import { excelUrlFor } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: EXCEL_PAGE_EN.title, description: EXCEL_PAGE_EN.description, path: EXCEL_PAGE_EN.path,
@@ -21,13 +21,13 @@ export default function Page() {
         <h1>{EXCEL_PAGE_EN.title}</h1>
         <div className="article-lead">
           <p>The <Link href="/en">free calculator on this site</Link> handles one condition at a time: two proteins, one molar ratio, the mass and volume to pipette.</p>
-          <p>Protein Complex Prep Calculator is a spreadsheet for the cases the web version deliberately leaves out — screening up to 12 conditions side by side, and carrying a concentration measurement through to a pipetting volume in one place.</p>
+          <p>Protein Complex Prep Calculator is a spreadsheet for the cases the web version deliberately leaves out — screening up to 12 conditions in one table, one row each, and carrying a concentration measurement through to a pipetting volume in one place.</p>
         </div>
 
         <h2>What the Excel version adds</h2>
         <DataTable caption="Free web version compared with the Excel version" head={["", "Free web version", "Excel version"]} rows={[
           ["Mass and volume from molecular weight, concentration and molar ratio", yes, yes],
-          ["Conditions per sheet", "One", "Up to 12, side by side"],
+          ["Conditions per sheet", "One", "Up to 12, one row each"],
           ["Switch between monomer, oligomer and particle basis", no, yes],
           ["Concentration from A280, extinction coefficient, path length and dilution", no, yes],
           ["Pre-dilution bookkeeping (stock volume, diluent, volume into the final mix)", no, yes],
@@ -57,11 +57,11 @@ export default function Page() {
           </div>
         )}
 
-        {LEGAL_NOTICE_URL ? (
+        {excelUrlFor("en") ? (
           <p className="cta-note">
-            <a href={LEGAL_NOTICE_URL} target="_blank" rel="noopener noreferrer">
-              Statement under the Japanese Act on Specified Commercial Transactions
-            </a>
+            The Excel edition is sold through an external store, which is the seller of
+            record for that purchase. Its pricing, delivery and refund terms apply — see{" "}
+            <Link href="/en/terms">the terms of use</Link>.
           </p>
         ) : null}
 

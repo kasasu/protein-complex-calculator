@@ -17,7 +17,7 @@ export const SITE_URL = resolveSiteUrl();
 
 /**
  * Excel版(Protein Complex Prep Calculator)の販売・紹介ページURL。
- * 日本語版と英語版はBOOTH上で別商品のため、言語ごとに設定する。
+ * 日本語版と英語版は販売先が異なるため、言語ごとに設定する。
  *  NEXT_PUBLIC_EXCEL_URL    … 日本語版の販売ページ
  *  NEXT_PUBLIC_EXCEL_URL_EN … 英語版の販売ページ
  * どちらかを設定すると /excel ページと記事内の案内に購入ボタンが表示される。未設定ならボタンは出さない。
@@ -26,12 +26,14 @@ export const EXCEL_URL = process.env.NEXT_PUBLIC_EXCEL_URL?.trim() || "";
 export const EXCEL_URL_EN = process.env.NEXT_PUBLIC_EXCEL_URL_EN?.trim() || "";
 
 /**
- * 言語に対応する販売ページURLを選ぶ。英語版が未設定のときは日本語版にフォールバックする
- * (リンク切れや「準備中」表示で購入機会を失うより、日本語の販売ページに案内するほうがまし)。
+ * 言語に対応する販売ページURLを選ぶ。言語をまたぐフォールバックはしない。
+ * 日本語版と英語版は別の販売先・別の通貨・別の価格で売っているため、英語版が未設定のときに
+ * 日本語の販売ページへ送ると、英語の購入者に別商品を売ることになる。未設定なら空文字を返し、
+ * 「準備中」表示に任せる。
  * lib/i18n.ts が lib/site.ts を参照しているため、循環参照を避けて Locale 型はインラインで書く。
  */
 export function pickExcelUrl(locale: "ja" | "en", ja: string, en: string): string {
-  return locale === "en" ? en || ja : ja;
+  return locale === "en" ? en : ja;
 }
 
 export const excelUrlFor = (locale: "ja" | "en") => pickExcelUrl(locale, EXCEL_URL, EXCEL_URL_EN);

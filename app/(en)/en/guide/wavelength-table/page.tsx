@@ -292,7 +292,7 @@ export default function Page() {
       <H2 id="tool">9. From concentration to volume</H2>
       <p>Once the wavelength has given you a concentration, the next question is how many microlitres to pipette.</p>
       <ToolCta locale="en">Enter molecular weights, concentrations and the molar ratio you want, and the tool gives you the mass and the volume to add. Working a concentration out from A280 is covered in <a href="/en/guide/a280-concentration">calculating protein concentration from A280</a>.</ToolCta>
-      <ExcelCta locale="en">If you need to compare several conditions at once, the Excel version handles up to 12 side by side.</ExcelCta>
+      <ExcelCta locale="en">If you need to compare several conditions at once, the Excel version handles up to 12 in one table.</ExcelCta>
     </ArticleLayout>
   );
 }

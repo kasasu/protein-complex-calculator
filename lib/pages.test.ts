@@ -234,7 +234,7 @@ describe("利用規約・プライバシーポリシー", () => {
 
 describe("販売ページURLの言語切り替え", () => {
   const JA = "https://protein-complex.booth.pm/items/9363880";
-  const EN = "https://protein-complex.booth.pm/items/9372334";
+  const EN = "https://proteincomplex.gumroad.com/l/protein-complex-prep-calculator";
 
   it("日本語は常に日本語版の販売ページを指す", () => {
     expect(pickExcelUrl("ja", JA, EN)).toBe(JA);
@@ -245,8 +245,8 @@ describe("販売ページURLの言語切り替え", () => {
     expect(pickExcelUrl("en", JA, EN)).toBe(EN);
   });
 
-  it("英語版が未設定なら日本語版にフォールバックする", () => {
-    expect(pickExcelUrl("en", JA, "")).toBe(JA);
+  it("英語版が未設定でも日本語版にフォールバックしない(別商品・別通貨のため)", () => {
+    expect(pickExcelUrl("en", JA, "")).toBe("");
   });
 
   it("どちらも未設定なら空文字(ボタンを出さない)", () => {

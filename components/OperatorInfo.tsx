@@ -10,11 +10,16 @@ import { CONTACT_EMAIL, HAS_OPERATOR_INFO, LEGAL_NOTICE_URL, OPERATOR_NAME, hasD
  * OPERATOR_NAME は屋号(ショップ名)を想定しているため「〜の名義で運営」と書く。
  * 「運営者: 〜」と氏名のように見せたうえで「氏名は請求により開示」と続けると矛盾するため。
  * 開示を請求する窓口(メールまたは特商法表記ページ)が無いときは、開示の約束自体を書かない。
+ *
+ * 特商法表記ページは日本語版の販売先(BOOTH)のもの。英語版は別の販売先で売っており、
+ * その取引の事業者・価格・返金条件はこのページに書かれていないため、英語では出さない。
+ * 英語での開示請求の窓口は連絡先メールとする。
  */
 export default function OperatorInfo({ locale }: { locale: Locale }) {
   if (!HAS_OPERATOR_INFO) return null;
   const ja = locale === "ja";
-  const hasChannel = hasDisclosureChannelFrom(CONTACT_EMAIL, LEGAL_NOTICE_URL);
+  const legalNoticeUrl = ja ? LEGAL_NOTICE_URL : "";
+  const hasChannel = hasDisclosureChannelFrom(CONTACT_EMAIL, legalNoticeUrl);
   const intro = OPERATOR_NAME
     ? ja
       ? `本サイトおよびExcel版の販売は、「${OPERATOR_NAME}」の名義で個人が運営しています。`
@@ -37,13 +42,11 @@ export default function OperatorInfo({ locale }: { locale: Locale }) {
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
       ) : null}
-      {LEGAL_NOTICE_URL ? (
+      {legalNoticeUrl ? (
         <p>
-          {ja
-            ? "特定商取引法に基づく表記、および開示のご請求はこちらから: "
-            : "The statement under the Japanese Act on Specified Commercial Transactions, and the channel for such requests: "}
-          <a href={LEGAL_NOTICE_URL} target="_blank" rel="noopener noreferrer">
-            {LEGAL_NOTICE_URL}
+          特定商取引法に基づく表記、および開示のご請求はこちらから:{" "}
+          <a href={legalNoticeUrl} target="_blank" rel="noopener noreferrer">
+            {legalNoticeUrl}
           </a>
         </p>
       ) : null}
