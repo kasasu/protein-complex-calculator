@@ -26,6 +26,12 @@ const faqs: Faq[] = [
     a: "Not necessarily. The calculation only fixes the ratio of the amounts you put in. How much complex forms depends on binding affinity, incubation time, temperature, buffer composition and the stability of the proteins." },
   { q: "Does the ratio have to be 1:1 for a 1:1 complex?",
     a: "Not always. An excess of one partner is often used to drive the reaction, especially when affinity is modest or when the excess partner is easy to remove afterwards. What matters is that you know which ratio you are putting in." },
+  { q: "Should I enter molecular weight in Da or kDa?",
+    a: "Either works as long as the units match. 1 kDa = 1,000 Da, so a 50 kDa protein is 50,000 Da. If your concentrations are in mg/mL, converting to Da first tends to prevent factor-of-1000 mistakes." },
+  { q: "How do I convert µg to nmol?",
+    a: "nmol = µg ÷ molecular weight in kDa. If you have the mass in Da, it is µg ÷ Da × 1,000. For example, 10 µg of a 50 kDa protein is 10 ÷ 50 = 0.2 nmol." },
+  { q: "A protocol says 1:2 — which one is the 1?",
+    a: "That depends on the order in which the protocol names them, so check its text. The calculator on this site asks for protein A and protein B explicitly, so the pairing cannot be mixed up, and you choose which one the ratio is based on." },
 ];
 
 const references: Reference[] = [

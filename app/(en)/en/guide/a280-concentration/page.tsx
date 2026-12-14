@@ -26,6 +26,12 @@ const faqs: Faq[] = [
     a: "They measure different things, so they need not agree. A280 responds to aromatic residues; BCA responds to peptide bonds and some side chains, calibrated against a standard protein. Check for nucleic acid contamination, buffer components, and how well your protein resembles the BCA standard." },
   { q: "Can I measure A280 straight through a plastic cuvette?",
     a: "Only if the cuvette is UV-transparent. Standard polystyrene cuvettes absorb strongly at 280 nm. Use quartz, UV-grade plastic, or a microvolume spectrophotometer." },
+  { q: "If A280 is 1.0, what is the concentration in mg/mL?",
+    a: "There is no single answer, because it depends on the protein. Divide by the mass extinction coefficient — the value ProtParam reports as Abs 0.1%. The Thermo Scientific NanoDrop bulletin lists BSA at ε1% 6.7 (Abs 0.1% = 0.67) and IgG at 13.7 (Abs 0.1% = 1.37). On those values A280 = 1.0 is about 1.5 mg/mL for BSA and about 0.7 mg/mL for IgG — more than a two-fold difference. The same bulletin puts most protein ε1% values between 4.0 and 24.0, which is an A280 of 0.4 to 2.4 for a 1 mg/mL solution — so “A280 = 1.0 means about 1 mg/mL” can be well off." },
+  { q: "What is the formula for concentration from absorbance?",
+    a: "For molar concentration, c = A ÷ (ε × l), where ε is the molar extinction coefficient in M⁻¹cm⁻¹ and l the path length in cm. For mg/mL it is simpler to use the mass extinction coefficient: concentration (mg/mL) = A280 ÷ Abs 0.1%. Multiply by the dilution factor if you diluted before measuring." },
+  { q: "ProtParam gives two extinction coefficients — which one?",
+    a: "ProtParam reports one value assuming all cysteines form cystines (disulfides) and one assuming all cysteines are reduced. In a buffer containing reducing agent the reduced value is closer; where disulfides are intact, the oxidised value is. The two are often close, so the important thing is to record which you used." },
 ];
 
 const references: Reference[] = [

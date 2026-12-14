@@ -57,7 +57,7 @@ export default function Page() {
         <p>The Excel version described on this site is supplied separately, through a sales platform. Purchase, payment and refund conditions are governed by that product page and by the terms of that platform.</p>
 
         <h2>9. Governing law and jurisdiction</h2>
-        <p>These terms are governed by and construed in accordance with the laws of Japan. Any dispute relating to the service shall be subject to the exclusive jurisdiction, in the first instance, of the court having jurisdiction over the location of the operator of this site.</p>
+        <p>These terms are governed by and construed in accordance with the laws of Japan. For any dispute relating to the service, the court having jurisdiction over the location of the operator of this site is agreed as a court of first instance. This is in addition to the courts available under the law and does not restrict the courts in which you may otherwise bring a claim.</p>
 
         <h2>10. Changes to these terms</h2>
         <p>These terms may be changed without notice. A change takes effect when it is published on this page.</p>

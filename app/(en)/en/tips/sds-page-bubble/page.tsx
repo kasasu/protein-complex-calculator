@@ -23,6 +23,12 @@ const faqs: Faq[] = [
     a: "No. It depends on where the bubble sits, how big it is and how the cassette is built. Do not force it with a harder stream; if it will not shift, reseating the cassette according to the instrument manual is a reasonable alternative." },
   { q: "Is there a right combination of tip sizes?",
     a: "There is no standard combination. This is something we do in our lab, adjusted to the tips and the tank we happen to use. Choose a shape that will not scratch the plates or the spacers." },
+  { q: "The bubble will not come out — what else can I try?",
+    a: "Tilting or tapping the tank often does nothing, because the bubble is held between the plates. Moving it with a stream of running buffer works better: stack tips to aim the outflow at the bubble and push it clear. If it still will not move, pulling the gel and reseating it is usually faster than persisting." },
+  { q: "What happens if I run the gel with the bubble still there?",
+    a: "It depends where it sits. A bubble in the buffer gap outside the gel obstructs current and can distort the nearby lanes. A bubble in a well or against the gel face affects loading and the run itself. Clear it before running where you can." },
+  { q: "There is a bubble in the well — now what?",
+    a: "Before loading, flush it out with a gentle stream of running buffer from a pipette. If you only notice after loading, working on it risks dispersing the sample; running the gel and reading the result is often the better call." },
 ];
 
 const references: Reference[] = [

@@ -148,6 +148,18 @@ export const PAGES: PageEntry[] = [
   },
   {
     locale: "ja",
+    alt: "/en/tips/iodoacetamide",
+    section: "tips",
+    path: "/tips/iodoacetamide",
+    title: "ヨードアセトアミドでシステインをアルキル化する意義と原理｜還元後に加える理由と遮光する理由",
+    shortTitle: "ヨードアセトアミドでシステインをアルキル化する",
+    description:
+      "DTTやTCEPで還元したあとヨードアセトアミド(IAA)を加える理由を、カルバミドメチル化の原理から解説。遮光と用時調製が必要な理由、過剰アルキル化でメチオニンやリジンが修飾される条件、クロロアセトアミドとの比較、反応停止の考え方まで、一次資料に基づいて整理します。",
+    published: "2026-12-13",
+    updated: "2026-12-13",
+  },
+  {
+    locale: "ja",
     alt: "/en/tips/ligation-high-transformation",
     section: "tips",
     path: "/tips/ligation-high-transformation",
@@ -235,6 +247,15 @@ export const PAGES_EN: PageEntry[] = [
     description:
       "When your insert has no usable restriction site, put one on the 5' end of the primer. Primer anatomy, how many extra bases to add, and what to check before ordering.",
     published: "2026-12-12", updated: "2026-12-12",
+  },
+  {
+    section: "tips", locale: "en", alt: "/tips/iodoacetamide",
+    path: "/en/tips/iodoacetamide",
+    title: "Why iodoacetamide is added after reduction, and why it is kept in the dark",
+    shortTitle: "Alkylating cysteines with iodoacetamide",
+    description:
+      "What carbamidomethylation actually does, why alkylation follows DTT or TCEP, why the reagent is made fresh and kept dark, when over-alkylation hits methionine and lysine, how chloroacetamide compares, and how excess reagent is quenched.",
+    published: "2026-12-13", updated: "2026-12-13",
   },
   {
     section: "tips", locale: "en", alt: "/tips/ligation-high-transformation",

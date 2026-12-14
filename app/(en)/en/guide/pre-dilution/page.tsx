@@ -28,6 +28,10 @@ const faqs: Faq[] = [
     a: "No. Choose one that keeps the protein stable and that your downstream assay tolerates. Diluting into a different salt, pH or detergent concentration can cause aggregation or loss of activity." },
   { q: "Does the diluent count toward my final reaction volume?",
     a: "Yes. The buffer you added during pre-dilution travels with the protein into the final mix. If you are controlling the final volume tightly, include it in the plan." },
+  { q: "Can I pipette 0.5 µL accurately?",
+    a: "Every pipette has a lower bound, and the error as a percentage grows towards the bottom of the range. Even with a P2 or P10, 0.5 µL sits where the error is noticeable. Diluting first so the volume you take is larger gives more reproducible results." },
+  { q: "I diluted it, so why is the concentration off?",
+    a: "Common causes: the volume taken was small enough to carry real error; protein adsorbed to tips or tubes; the concentration was never re-measured after dilution. Adsorption matters relatively more the more dilute you go, so consider low-retention plasticware and re-measuring after the dilution." },
 ];
 
 const references: Reference[] = [

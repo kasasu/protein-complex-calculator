@@ -25,6 +25,10 @@ const faqs: Faq[] = [
     a: "It depends on the tip, the liquid and how you aspirate and dispense, so there is no single number. Decide by how much accuracy the measurement needs, not by a figure you can quote." },
   { q: "Does the same logic apply to serial dilutions?",
     a: "A serial dilution runs concentrated to dilute by construction, which is the direction where carryover matters most. Change the tip between steps." },
+  { q: "Why are my BCA absorbance readings scattered?",
+    a: "Several causes overlap: variation in dispensed volume, carry-over on the tip from the previous sample, uneven incubation time or temperature, and bubbles in the wells. Tip carry-over, the subject of this article, tends to show up at the low-concentration end. Making the dispensing routine consistent is the first thing to fix." },
+  { q: "Should I change the tip every time?",
+    a: "As a rule, yes. What this article describes is narrower: that working from low to high concentration can reduce the effect of carry-over in some situations. The cases where the tip must be changed — between different samples, between standards and unknowns, after handling reagent — are set out in the text." },
 ];
 
 const references: Reference[] = [
