@@ -8,12 +8,12 @@ const page = getPage("/en/tips/bca-pipette-tips");
 export const metadata: Metadata = articleMetadata(page);
 
 const toc: TocItem[] = [
-  { id: "when", label: "When this comes up" },
-  { id: "idea", label: "The reasoning" },
-  { id: "how", label: "Doing it" },
-  { id: "never", label: "When to change the tip anyway" },
-  { id: "cautions", label: "Cautions" },
-  { id: "summary", label: "Summary" },
+  { id: "when", label: "When changing a tip for every sample is the bottleneck" },
+  { id: "idea", label: "Why low to high concentration, and not the reverse" },
+  { id: "how", label: "Working through the samples" },
+  { id: "never", label: "When to change the tip whatever the order" },
+  { id: "cautions", label: "When not to use this" },
+  { id: "summary", label: "Summary: trading tips against accuracy" },
 ];
 
 const faqs: Faq[] = [
@@ -52,20 +52,20 @@ export default function Page() {
         <p>This is about the order in which you dispense <strong>samples of the same kind</strong>. It is not permission to reuse a tip between BCA reagent, standards and samples. Those always get a fresh tip.</p>
       </Callout>
 
-      <H2 id="when">When this comes up</H2>
+      <H2 id="when">When changing a tip for every sample is the bottleneck</H2>
       <ul>
         <li>You are dispensing many samples of differing concentration in the same operation.</li>
         <li>You want to cut down on tips and on the time spent changing them.</li>
         <li>Carryover between samples is small compared with the accuracy you need.</li>
       </ul>
 
-      <H2 id="idea">The reasoning</H2>
+      <H2 id="idea">Why low to high concentration, and not the reverse</H2>
       <p>A tip never comes away completely empty. A film of the previous sample stays on the inside wall and goes into the next one.</p>
       <p>Take that film from a concentrated sample into a dilute one and it can shift the dilute sample measurably — a small absolute amount of protein, but a large fraction of what was there.</p>
       <p>Go the other way and the same film is a small addition to a sample that already contains much more. The absolute carryover is the same; its relative effect is not.</p>
       <CarryoverDiagram locale="en" />
 
-      <H2 id="how">Doing it</H2>
+      <H2 id="how">Working through the samples</H2>
       <Steps steps={[
         { title: "Order the samples from low to high concentration." },
         { title: "Confirm you are dispensing samples of the same kind throughout." },
@@ -74,7 +74,7 @@ export default function Page() {
       ]} />
       <p>If you do not know the concentrations well enough to order them, you do not know enough to skip tip changes either. Use a fresh tip each time.</p>
 
-      <H2 id="never">When to change the tip anyway</H2>
+      <H2 id="never">When to change the tip whatever the order</H2>
       <ul>
         <li>Moving from a concentrated sample to a dilute one.</li>
         <li>Moving between different reagents or solutions — BCA reagent, standards, samples.</li>
@@ -83,7 +83,7 @@ export default function Page() {
         <li>Whenever the kit instructions specify a tip change.</li>
       </ul>
 
-      <H2 id="cautions">Cautions</H2>
+      <H2 id="cautions">When not to use this</H2>
       <Callout kind="warn">
         <ul>
           <li>This does not mean tip changes can generally be skipped.</li>
@@ -95,7 +95,7 @@ export default function Page() {
         </ul>
       </Callout>
 
-      <H2 id="summary">Summary</H2>
+      <H2 id="summary">Summary: trading tips against accuracy</H2>
       <p>Dispensing from dilute to concentrated keeps carryover small relative to the sample receiving it. That is a reason it is sometimes acceptable to reuse a tip, not a reason it always is.</p>
       <p>When the measurement has to be right, change the tip. The rest of the time, the order costs nothing and saves a box of tips.</p>
       <p className="hint">This describes a practical habit, not a standard procedure valid for every BCA assay.</p>

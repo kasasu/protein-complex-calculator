@@ -8,12 +8,12 @@ const page = getPage("/tips/bca-pipette-tips");
 export const metadata: Metadata = articleMetadata(page);
 
 const toc: TocItem[] = [
-  { id: "when", label: "こんなときに便利" },
-  { id: "idea", label: "基本的な考え方" },
-  { id: "how", label: "実践するときのポイント" },
-  { id: "never", label: "チップを交換すべき場面" },
-  { id: "cautions", label: "注意点" },
-  { id: "summary", label: "まとめ" },
+  { id: "when", label: "サンプルごとのチップ交換が手間なとき" },
+  { id: "idea", label: "なぜ低濃度から高濃度の順に扱うのか" },
+  { id: "how", label: "実際の分注の進め方" },
+  { id: "never", label: "順番にかかわらずチップを交換する場面" },
+  { id: "cautions", label: "この方法を使ってはいけない場面" },
+  { id: "summary", label: "まとめ：精度と効率の折り合い" },
 ];
 
 const faqs: Faq[] = [
@@ -50,19 +50,19 @@ export default function Page() {
         <p>これは<strong>同じ種類のサンプルどうし</strong>を分注するときの順番の話です。BCA試薬、標準液、サンプルなど、<strong>異なる試薬の間でチップを使い回すことはしません</strong>。</p>
       </Callout>
 
-      <H2 id="when">こんなときに便利</H2>
+      <H2 id="when">サンプルごとのチップ交換が手間なとき</H2>
       <ul>
         <li>濃度の異なるサンプルを多数、同じ操作で分注するとき。</li>
         <li>チップの消費量や交換の手間を抑えたいとき。</li>
         <li>サンプル間の持ち込みが、求める精度に対して十分小さいと判断できるとき。</li>
       </ul>
 
-      <H2 id="idea">基本的な考え方</H2>
+      <H2 id="idea">なぜ低濃度から高濃度の順に扱うのか</H2>
       <p>高濃度サンプルを扱ったチップを低濃度サンプルに使い回すと、チップ内に残った高濃度サンプルが次のサンプルに混入し、濃度を変化させる可能性があります。</p>
       <p>一方、低濃度から高濃度の順に扱えば、前のサンプルが微量に残っていても、次の高濃度サンプルへの相対的な影響を小さくできる場合があります。</p>
       <CarryoverDiagram />
 
-      <H2 id="how">実践するときのポイント</H2>
+      <H2 id="how">実際の分注の進め方</H2>
       <Steps steps={[
         { title: "サンプルを低濃度から高濃度の順に並べる。" },
         { title: "同じ種類のサンプルを扱う操作であることを確認する。" },
@@ -70,7 +70,7 @@ export default function Page() {
         { title: "次のサンプルへの持ち込みが測定精度に影響しない条件で実施する。" },
       ]} />
 
-      <H2 id="never">チップを交換すべき場面</H2>
+      <H2 id="never">順番にかかわらずチップを交換する場面</H2>
       <p>次の場合は、順番にかかわらずチップを交換します。</p>
       <ul>
         <li>高濃度から低濃度へ移るとき。</li>
@@ -80,7 +80,7 @@ export default function Page() {
         <li>使用するキットの説明書にチップ交換の指定があるとき。</li>
       </ul>
 
-      <H2 id="cautions">注意点</H2>
+      <H2 id="cautions">この方法を使ってはいけない場面</H2>
       <Callout kind="warn">
         <ul>
           <li>この方法は、チップ交換を常に省略してよいという意味ではありません。</li>
@@ -92,7 +92,7 @@ export default function Page() {
         </ul>
       </Callout>
 
-      <H2 id="summary">まとめ</H2>
+      <H2 id="summary">まとめ：精度と効率の折り合い</H2>
       <p>低濃度から高濃度へ順番に扱うことは、サンプル間の持ち込みによる相対的な影響を抑えるための考え方の一つです。</p>
       <p>ただし、測定精度を優先する場合はチップを交換しましょう。作業効率と測定精度のバランスを考えて使い分けることが重要です。</p>
       <p className="hint">※本記事は実験操作上の工夫を紹介するものであり、すべてのBCAアッセイに適用できる標準操作ではありません。</p>

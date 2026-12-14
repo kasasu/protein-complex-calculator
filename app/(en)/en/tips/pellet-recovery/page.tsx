@@ -8,10 +8,10 @@ const page = getPage("/en/tips/pellet-recovery");
 export const metadata: Metadata = articleMetadata(page);
 
 const toc: TocItem[] = [
-  { id: "when", label: "When this comes up" },
-  { id: "why", label: "You can predict where the pellet lands" },
-  { id: "how", label: "Removing the supernatant" },
-  { id: "cautions", label: "Cautions" },
+  { id: "when", label: "When the pellet is invisible, or comes up with the supernatant" },
+  { id: "why", label: "Where the pellet lands depends on the rotor" },
+  { id: "how", label: "Removing the supernatant without touching the pellet" },
+  { id: "cautions", label: "Why pellets get lost, and what to watch" },
 ];
 
 const faqs: Faq[] = [
@@ -38,21 +38,21 @@ export default function Page() {
     <ArticleLayout page={page} toc={toc} faqs={faqs} references={references}
       lead={<p>Taking the supernatant off a pellet you cannot see is a good way to lose it. Line the tubes up the same way before the spin and you will know which side to avoid.</p>}>
 
-      <H2 id="when">When this comes up</H2>
+      <H2 id="when">When the pellet is invisible, or comes up with the supernatant</H2>
       <ul>
         <li>The pellet is small and hard to see.</li>
         <li>You need the supernatant off without disturbing or aspirating the pellet.</li>
         <li>You are processing several samples and want them all handled the same way.</li>
       </ul>
 
-      <H2 id="why">You can predict where the pellet lands</H2>
+      <H2 id="why">Where the pellet lands depends on the rotor</H2>
       <p><SourceBadge kind="standard" locale="en" /></p>
       <p>Material does not settle straight down. It moves outward, away from the axis of rotation, so where it ends up depends on how the tube is held during the spin.</p>
       <p>In a fixed-angle rotor the tube stays tilted, and the pellet forms low on the wall facing outward. In a swinging-bucket rotor the tube swings horizontal and the pellet forms at the bottom.</p>
       <p>So with microcentrifuge tubes, check the hinge before you load them and put every tube in the same way round. With the hinge outward in a fixed-angle rotor, the pellet will be on the hinge side.</p>
       <PelletDiagram locale="en" />
 
-      <H2 id="how">Removing the supernatant</H2>
+      <H2 id="how">Removing the supernatant without touching the pellet</H2>
       <Steps steps={[
         { title: "Check the hinge orientation before loading.", body: <p>Every tube the same way round — outward, for instance.</p> },
         { title: "Know which rotor you are using.", body: <p>Fixed-angle and swinging-bucket rotors put the pellet in different places.</p> },
@@ -65,7 +65,7 @@ export default function Page() {
         <p>Steps 4 and 5 — following the far wall down, and stopping short of the last of the liquid — are habits rather than documented procedure. Adjust them to how much you need to recover and how firmly the pellet is packed.</p>
       </Callout>
 
-      <H2 id="cautions">Cautions</H2>
+      <H2 id="cautions">Why pellets get lost, and what to watch</H2>
       <Callout kind="warn">
         <ul>
           <li>Pellet position depends on the rotor, its angle, the tube and the run conditions.</li>

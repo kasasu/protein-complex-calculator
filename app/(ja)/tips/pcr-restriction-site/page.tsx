@@ -10,13 +10,13 @@ export const metadata: Metadata = articleMetadata(page);
 const NEB_CLEAVAGE = "https://www.neb.com/en-us/tools-and-resources/usage-guidelines/cleavage-close-to-the-end-of-dna-fragments";
 
 const toc: TocItem[] = [
-  { id: "when", label: "こんなときに便利" },
-  { id: "idea", label: "基本的な考え方" },
-  { id: "structure", label: "プライマーの基本構成" },
-  { id: "flow", label: "基本的な作業の流れ" },
-  { id: "design", label: "設計時の注意点" },
+  { id: "when", label: "インサートに使える制限酵素サイトがないとき" },
+  { id: "idea", label: "プライマーに認識配列を付けると何が起きるか" },
+  { id: "structure", label: "プライマーの構成：付加塩基・認識配列・アニーリング領域" },
+  { id: "flow", label: "設計から制限酵素処理までの流れ" },
+  { id: "design", label: "切れない・入らない原因と設計上の対策" },
   { id: "seamless", label: "シームレスクローニングとの違い" },
-  { id: "summary", label: "まとめ" },
+  { id: "summary", label: "まとめ：制限酵素サイトを後から足す" },
 ];
 
 const faqs: Faq[] = [
@@ -46,18 +46,18 @@ export default function Page() {
         <p>このような場合、PCRプライマーの5′末端側に制限酵素認識配列を追加することで、目的のDNA断片に新たな制限酵素サイトを導入できます。</p>
       </>}>
 
-      <H2 id="when">こんなときに便利</H2>
+      <H2 id="when">インサートに使える制限酵素サイトがないとき</H2>
       <ul>
         <li>ベクターのクローニング部位に合う制限酵素サイトが、インサート側にないとき。</li>
         <li>方向性を決めてインサートを挿入したいとき。</li>
         <li>すでに手元にあるPCRのテンプレートから、制限酵素処理に使える断片を作りたいとき。</li>
       </ul>
 
-      <H2 id="idea">基本的な考え方</H2>
+      <H2 id="idea">プライマーに認識配列を付けると何が起きるか</H2>
       <p>PCRプライマーの5′側に制限酵素認識配列を付加しておくと、そのプライマーを用いて増幅したPCR産物にも、その配列が導入されます。</p>
       <p>その後、PCR産物を対応する制限酵素で処理することで、目的の制限酵素サイトを持つDNA断片を作製できます。</p>
 
-      <H2 id="structure">プライマーの基本構成</H2>
+      <H2 id="structure">プライマーの構成：付加塩基・認識配列・アニーリング領域</H2>
       <p>制限酵素サイトを追加する場合、プライマーは次の3つの領域から構成します。</p>
       <PrimerDiagram />
       <ol>
@@ -66,7 +66,7 @@ export default function Page() {
         <li><strong>目的DNAへのアニーリング領域</strong>：PCRで増幅したい配列に結合する部分。</li>
       </ol>
 
-      <H2 id="flow">基本的な作業の流れ</H2>
+      <H2 id="flow">設計から制限酵素処理までの流れ</H2>
       <Steps steps={[
         { title: "ベクターのクローニング部位を確認し、使用する制限酵素を選択する。" },
         { title: "インサート内部に同じ制限酵素認識配列が存在しないことを確認する。" },
@@ -77,7 +77,7 @@ export default function Page() {
         { title: "必要に応じてDNA断片を精製し、ライゲーションを行う。" },
       ]} />
 
-      <H2 id="design">設計時の注意点</H2>
+      <H2 id="design">切れない・入らない原因と設計上の対策</H2>
       <h3>1. 制限酵素サイトの前に付加塩基を入れる</h3>
       <p>制限酵素によっては、DNA断片の末端に認識配列があるだけでは効率よく切断できない場合があります。</p>
       <p>そのため、認識配列の5′側に追加の塩基を設けます。</p>
@@ -104,7 +104,7 @@ export default function Page() {
       ]} />
       <p>シームレスクローニングでは、通常、制限酵素認識配列を導入する必要はありません。</p>
 
-      <H2 id="summary">まとめ</H2>
+      <H2 id="summary">まとめ：制限酵素サイトを後から足す</H2>
       <p>目的DNAに制限酵素認識配列が存在しない場合でも、PCRプライマーの5′側に認識配列を追加することで、制限酵素処理に利用できるDNA断片を作製できます。</p>
       <p>ベクターの構造やインサート配列を確認したうえでプライマーを設計すれば、クローニング方法の選択肢を広げることができます。</p>
       <p className="hint">※使用する制限酵素の認識配列、末端付加塩基数、反応条件は、各メーカーの最新資料に従ってください。</p>

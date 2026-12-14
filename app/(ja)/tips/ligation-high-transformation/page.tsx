@@ -9,12 +9,12 @@ export const metadata: Metadata = articleMetadata(page);
 const LGK101 = "https://www.cosmobiousa.com/content/document/toyobo/tyb-lgk-101_ligation-high_datasheet.pdf";
 
 const toc: TocItem[] = [
-  { id: "when", label: "こんなときに便利" },
+  { id: "when", label: "ライゲーション後にコロニーが出るか不安なとき" },
   { id: "maker", label: "Ligation highのメーカー公開情報" },
-  { id: "lab", label: "研究室での実践例" },
-  { id: "concentration", label: "形質転換後の濃縮工程について" },
-  { id: "cautions", label: "注意点" },
-  { id: "summary", label: "まとめ" },
+  { id: "lab", label: "実際にコロニーが得られた条件" },
+  { id: "concentration", label: "回復培養液は遠心濃縮すべきか" },
+  { id: "cautions", label: "注意点：製品バージョンで条件が違う" },
+  { id: "summary", label: "まとめ：条件設定の目安" },
 ];
 
 const faqs: Faq[] = [
@@ -47,7 +47,7 @@ export default function Page() {
         <p>ここでは、TOYOBOのLigation highを使用したクローニングについて、メーカーの公開情報と研究室での実践例を紹介します。</p>
       </>}>
 
-      <H2 id="when">こんなときに便利</H2>
+      <H2 id="when">ライゲーション後にコロニーが出るか不安なとき</H2>
       <ul>
         <li>Ligation highでのライゲーション後、形質転換の条件をどう設定するか迷っているとき。</li>
         <li>回復培養液を遠心濃縮してから塗布すべきか判断したいとき。</li>
@@ -63,7 +63,7 @@ export default function Page() {
         <p>Ligation highには後継のVer.2(LGK-201)があり、製品バージョンによって推奨条件が異なります。実際の反応条件や反応液の添加量は、使用する製品のバージョンと公式プロトコルを確認してください。</p>
       </Callout>
 
-      <H2 id="lab">研究室での実践例</H2>
+      <H2 id="lab">実際にコロニーが得られた条件</H2>
       <p><SourceBadge kind="lab" /></p>
       <p>筆者の実験では、以下の条件でクローニングに成功しました。</p>
       <DataTable caption="筆者が使用した条件" head={["項目", "条件"]} rows={[
@@ -80,7 +80,7 @@ export default function Page() {
       ]} />
       <p className="hint">※上記は筆者が使用した条件の記録です。メーカーの標準反応条件と同一であることを意味するものではありません。</p>
 
-      <H2 id="concentration">形質転換後の濃縮工程について</H2>
+      <H2 id="concentration">回復培養液は遠心濃縮すべきか</H2>
       <p>筆者の実験では、化学的形質転換後にSOC培地で37℃・1時間の回復培養を行い、その培養液を遠心濃縮せずに選択プレートへ塗布してもコロニーを得ることができました。</p>
       <p>塗布したのは、回復培養液 約500 µL のうち 50 µL です。つまり、回復培養液の約1/10量だけを塗布したことになります。塗布後は37℃で一晩培養しました。</p>
       <p>通常、プレート上のコロニー数が少ない場合には、回復培養液を遠心して菌体を集め、少量に再懸濁してから塗布する方法が検討されます。</p>
@@ -94,7 +94,7 @@ export default function Page() {
           body: <p>回復培養液を遠心して菌体を集め、少量に再懸濁してから塗布します。</p> },
       ]} />
 
-      <H2 id="cautions">注意点</H2>
+      <H2 id="cautions">注意点：製品バージョンで条件が違う</H2>
       <Callout kind="warn">
         <ul>
           <li>濃縮せずに十分なコロニーが得られるかは、コンピテントセルの形質転換効率、DNA量、回復培養条件、塗布量などに左右されます。</li>
@@ -106,7 +106,7 @@ export default function Page() {
         </ul>
       </Callout>
 
-      <H2 id="summary">まとめ</H2>
+      <H2 id="summary">まとめ：条件設定の目安</H2>
       <p>Ligation highを用いたクローニングでは、ライゲーション反応だけでなく、その後の形質転換やプレートへの塗布条件も重要です。</p>
       <p>筆者の実践例では、化学的形質転換後の回復培養液を遠心濃縮せずに塗布してもコロニーを得られました。</p>
       <p>ただし、これはすべての条件で濃縮が不要になることを保証するものではありません。まずは使用するコンピテントセルやDNA量に応じて、コロニー数を確認しながら判断することが重要です。</p>
